@@ -1,0 +1,37 @@
+
+# Dependencies
+node_modules/
+.pnp/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+.next/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Prisma
+*.db-journal
+
+# Test outputs
+playwright-report/
+test-results/
+
+# Docker local data
+docker-data/
