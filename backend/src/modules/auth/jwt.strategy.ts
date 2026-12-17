@@ -5,13 +5,17 @@ import { ExtractJwt, Strategy } from 'passport-jwt';
 
 import { PrismaService } from '../../database/prisma.service';
 import { UserStatus } from '../../generated/prisma/enums';
-import type { AuthenticatedUser } from './interfaces/authenticated-request.interface';
+import type {
+  AuthenticatedUser,
+  OrganizationRoleName,
+} from './interfaces/authenticated-request.interface';
 
 export interface JwtPayload {
   sub?: string;
   email?: string;
   organizationId?: string;
   role?: string;
+  sid?: string;
   iat?: number;
   exp?: number;
 }
@@ -30,8 +34,8 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   }
 
   /**
-   * Validates the decoded JWT payload against the database to confirm the
-   * user's active status and current organization membership/role.
+   * Validates the decoded JWT payload against the active session, user status,
+   * and current database-backed organization membership/role.
    */
   async validate(payload: JwtPayload): Promise<AuthenticatedUser> {
     if (
@@ -39,37 +43,55 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       typeof payload.sub !== 'string' ||
       payload.sub.trim() === '' ||
       typeof payload.organizationId !== 'string' ||
-      payload.organizationId.trim() === ''
+      payload.organizationId.trim() === '' ||
+      typeof payload.sid !== 'string' ||
+      payload.sid.trim() === ''
     ) {
       throw new UnauthorizedException('Invalid authentication token');
     }
 
-    let membership: {
+    let session: {
+      id: string;
+      userId: string;
       organizationId: string;
-      role: AuthenticatedUser['role'];
+      expiresAt: Date;
+      revokedAt: Date | null;
       user: {
         id: string;
         email: string;
         status: string;
+        memberships: Array<{
+          organizationId: string;
+          role: OrganizationRoleName;
+        }>;
       } | null;
     } | null;
 
+    const now = new Date();
+
     try {
-      membership = await this.prisma.organizationMember.findUnique({
-        where: {
-          organizationId_userId: {
-            organizationId: payload.organizationId,
-            userId: payload.sub,
-          },
-        },
+      session = await this.prisma.authSession.findUnique({
+        where: { id: payload.sid },
         select: {
+          id: true,
+          userId: true,
           organizationId: true,
-          role: true,
+          expiresAt: true,
+          revokedAt: true,
           user: {
             select: {
               id: true,
               email: true,
               status: true,
+              memberships: {
+                where: {
+                  organizationId: payload.organizationId,
+                },
+                select: {
+                  organizationId: true,
+                  role: true,
+                },
+              },
             },
           },
         },
@@ -83,18 +105,30 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     }
 
     if (
-      !membership ||
-      !membership.user ||
-      membership.user.status !== UserStatus.ACTIVE
+      !session ||
+      session.revokedAt !== null ||
+      session.expiresAt <= now ||
+      session.userId !== payload.sub ||
+      session.organizationId !== payload.organizationId
     ) {
+      throw new UnauthorizedException('Session is invalid or revoked');
+    }
+
+    if (!session.user || session.user.status !== UserStatus.ACTIVE) {
+      throw new UnauthorizedException('User is not authorized or inactive');
+    }
+
+    const membership = session.user.memberships[0];
+    if (!membership) {
       throw new UnauthorizedException('User is not authorized or inactive');
     }
 
     return {
-      id: membership.user.id,
-      email: membership.user.email,
-      organizationId: membership.organizationId,
+      id: session.user.id,
+      email: session.user.email,
+      organizationId: session.organizationId,
       role: membership.role,
+      sessionId: session.id,
     };
   }
 }

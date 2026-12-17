@@ -69,3 +69,13 @@ export type Ticket = Prisma.TicketModel
  * 
  */
 export type TicketMessage = Prisma.TicketMessageModel
+/**
+ * Model AuthSession
+ * 
+ */
+export type AuthSession = Prisma.AuthSessionModel
+/**
+ * Model RefreshToken
+ * 
+ */
+export type RefreshToken = Prisma.RefreshTokenModel

@@ -8,6 +8,7 @@ import { AuthService } from './auth.service';
 import { JwtStrategy } from './jwt.strategy';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
+import { parseDurationToMs } from './utils/token.utils';
 
 @Module({
   imports: [
@@ -16,12 +17,19 @@ import { RolesGuard } from '../../common/guards/roles.guard';
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
-        secret: configService.getOrThrow<string>('JWT_SECRET'),
-        signOptions: {
-          expiresIn: '15m',
-        },
-      }),
+      useFactory: (configService: ConfigService) => {
+        const expiresIn = configService.get<string>('JWT_EXPIRES_IN', '15m');
+        const expiresInSeconds = Math.floor(
+          parseDurationToMs(expiresIn, 'JWT_EXPIRES_IN') / 1000,
+        );
+
+        return {
+          secret: configService.getOrThrow<string>('JWT_SECRET'),
+          signOptions: {
+            expiresIn: expiresInSeconds,
+          },
+        };
+      },
     }),
   ],
   controllers: [AuthController],

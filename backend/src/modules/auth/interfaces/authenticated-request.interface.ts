@@ -7,6 +7,7 @@ export interface AuthenticatedUser {
   email: string;
   organizationId: string;
   role: OrganizationRoleName;
+  sessionId: string;
 }
 
 export interface AuthenticatedRequest extends Request {
