@@ -35,3 +35,6 @@ test-results/
 
 # Docker local data
 docker-data/
+
+# TypeScript build cache
+*.tsbuildinfo
