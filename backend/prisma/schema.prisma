@@ -1,0 +1,191 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// -------------------------
+// ENUMS
+// -------------------------
+
+enum UserStatus {
+  ACTIVE
+  INVITED
+  SUSPENDED
+}
+
+enum OrganizationRole {
+  OWNER
+  ADMIN
+  AGENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_FOR_CUSTOMER
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TicketChannel {
+  WEB
+  EMAIL
+  CHAT
+  API
+}
+
+enum MessageSenderType {
+  CUSTOMER
+  AGENT
+  AI
+  SYSTEM
+}
+
+// -------------------------
+// ORGANIZATION
+// -------------------------
+
+model Organization {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  members   OrganizationMember[]
+  customers Customer[]
+  tickets   Ticket[]
+
+  @@map("organizations")
+}
+
+// -------------------------
+// USERS
+// -------------------------
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  email        String     @unique
+  passwordHash String     @map("password_hash")
+  firstName    String     @map("first_name")
+  lastName     String     @map("last_name")
+  status       UserStatus @default(ACTIVE)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  memberships     OrganizationMember[]
+  assignedTickets Ticket[]             @relation("TicketAssignee")
+  messages        TicketMessage[]      @relation("UserMessages")
+
+  @@map("users")
+}
+
+// -------------------------
+// ORGANIZATION MEMBERS
+// -------------------------
+
+model OrganizationMember {
+  id             String           @id @default(uuid()) @db.Uuid
+  organizationId String           @map("organization_id") @db.Uuid
+  userId         String           @map("user_id") @db.Uuid
+  role           OrganizationRole @default(AGENT)
+  joinedAt       DateTime         @default(now()) @map("joined_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+  @@map("organization_members")
+}
+
+// -------------------------
+// CUSTOMERS
+// -------------------------
+
+model Customer {
+  id             String  @id @default(uuid()) @db.Uuid
+  organizationId String  @map("organization_id") @db.Uuid
+  name           String
+  email          String
+  phone          String?
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tickets      Ticket[]
+  messages     TicketMessage[] @relation("CustomerMessages")
+
+  @@unique([organizationId, email])
+  @@index([organizationId])
+  @@map("customers")
+}
+
+// -------------------------
+// TICKETS
+// -------------------------
+
+model Ticket {
+  id               String  @id @default(uuid()) @db.Uuid
+  organizationId   String  @map("organization_id") @db.Uuid
+  customerId       String  @map("customer_id") @db.Uuid
+  assignedToUserId String? @map("assigned_to_user_id") @db.Uuid
+
+  subject     String
+  description String         @db.Text
+  status      TicketStatus   @default(OPEN)
+  priority    TicketPriority @default(MEDIUM)
+  channel     TicketChannel  @default(WEB)
+
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  resolvedAt DateTime? @map("resolved_at")
+
+  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer     Customer        @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  assignedTo   User?           @relation("TicketAssignee", fields: [assignedToUserId], references: [id], onDelete: SetNull)
+  messages     TicketMessage[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, priority])
+  @@index([customerId])
+  @@index([assignedToUserId])
+  @@map("tickets")
+}
+
+// -------------------------
+// TICKET MESSAGES
+// -------------------------
+
+model TicketMessage {
+  id               String  @id @default(uuid()) @db.Uuid
+  ticketId         String  @map("ticket_id") @db.Uuid
+  senderUserId     String? @map("sender_user_id") @db.Uuid
+  senderCustomerId String? @map("sender_customer_id") @db.Uuid
+
+  senderType MessageSenderType
+  body       String            @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  ticket         Ticket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  senderUser     User?     @relation("UserMessages", fields: [senderUserId], references: [id], onDelete: SetNull)
+  senderCustomer Customer? @relation("CustomerMessages", fields: [senderCustomerId], references: [id], onDelete: SetNull)
+
+  @@index([ticketId, createdAt])
+  @@map("ticket_messages")
+}
