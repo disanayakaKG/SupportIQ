@@ -5,6 +5,8 @@ import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './database/prisma.module';
+import { CustomersModule } from './modules/customers/customers.module';
+import { TicketsModule } from './modules/tickets/tickets.module';
 
 @Module({
   imports: [
@@ -13,8 +15,10 @@ import { PrismaModule } from './database/prisma.module';
       envFilePath: '.env',
     }),
     PrismaModule,
+    CustomersModule,
+    TicketsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }
