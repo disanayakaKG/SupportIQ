@@ -64,9 +64,10 @@ model Organization {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  members   OrganizationMember[]
-  customers Customer[]
-  tickets   Ticket[]
+  members      OrganizationMember[]
+  customers    Customer[]
+  tickets      Ticket[]
+  authSessions AuthSession[]
 
   @@map("organizations")
 }
@@ -89,6 +90,7 @@ model User {
   memberships     OrganizationMember[]
   assignedTickets Ticket[]             @relation("TicketAssignee")
   messages        TicketMessage[]      @relation("UserMessages")
+  authSessions    AuthSession[]
 
   @@map("users")
 }
@@ -188,4 +190,52 @@ model TicketMessage {
 
   @@index([ticketId, createdAt])
   @@map("ticket_messages")
+}
+
+// -------------------------
+// AUTH SESSIONS
+// -------------------------
+
+model AuthSession {
+  id             String    @id @default(uuid()) @db.Uuid
+  userId         String    @map("user_id") @db.Uuid
+  organizationId String    @map("organization_id") @db.Uuid
+  createdAt      DateTime  @default(now()) @map("created_at")
+  expiresAt      DateTime  @map("expires_at")
+  lastUsedAt     DateTime  @default(now()) @map("last_used_at")
+  revokedAt      DateTime? @map("revoked_at")
+  userAgent      String?   @map("user_agent")
+  ipAddress      String?   @map("ip_address")
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization  Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+
+  @@index([userId, revokedAt])
+  @@index([organizationId])
+  @@index([expiresAt])
+  @@map("auth_sessions")
+}
+
+// -------------------------
+// REFRESH TOKENS
+// -------------------------
+
+model RefreshToken {
+  id                String    @id @default(uuid()) @db.Uuid
+  sessionId         String    @map("session_id") @db.Uuid
+  tokenHash         String    @unique @map("token_hash")
+  expiresAt         DateTime  @map("expires_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  consumedAt        DateTime? @map("consumed_at")
+  revokedAt         DateTime? @map("revoked_at")
+  replacedByTokenId String?   @unique @map("replaced_by_token_id") @db.Uuid
+
+  session         AuthSession   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  replacedByToken RefreshToken? @relation("RefreshTokenReplacement", fields: [replacedByTokenId], references: [id], onDelete: SetNull)
+  replacesToken   RefreshToken? @relation("RefreshTokenReplacement")
+
+  @@index([sessionId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
 }
