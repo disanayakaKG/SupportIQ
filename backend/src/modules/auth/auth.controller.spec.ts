@@ -208,6 +208,7 @@ describe('AuthController JWT, Sessions & RBAC HTTP Pipeline', () => {
           {
             organizationId: overrides?.organizationId ?? 'org-1',
             role,
+            status: 'ACTIVE',
           },
         ],
       },
@@ -511,6 +512,7 @@ describe('AuthController JWT, Sessions & RBAC HTTP Pipeline', () => {
       memberships: [
         {
           role: OrganizationRole.OWNER,
+          status: 'ACTIVE',
           organization: {
             id: 'org-1',
             name: 'SupportIQ Demo',
@@ -609,7 +611,7 @@ describe('AuthController JWT, Sessions & RBAC HTTP Pipeline', () => {
                   lastName: 'Lovelace',
                   status: UserStatus.ACTIVE,
                   memberships: [
-                    { organizationId: 'org-1', role: OrganizationRole.OWNER },
+                    { organizationId: 'org-1', role: OrganizationRole.OWNER, status: 'ACTIVE' },
                   ],
                 },
               },
@@ -674,7 +676,7 @@ describe('AuthController JWT, Sessions & RBAC HTTP Pipeline', () => {
     prismaService.$transaction.mockImplementation(
       async (callback: (tx: any) => Promise<any>) => {
         const tx = {
-          authSession: { updateMany: jest.fn().mockResolvedValue({ count: 2 }) },
+          authSession: { findMany: jest.fn().mockResolvedValue([{ id: 'session-1' }, { id: 'session-2' }]), updateMany: jest.fn().mockResolvedValue({ count: 2 }) },
           refreshToken: { updateMany: jest.fn().mockResolvedValue({ count: 2 }) },
         };
         return callback(tx);

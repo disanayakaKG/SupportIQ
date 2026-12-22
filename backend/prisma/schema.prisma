@@ -24,6 +24,11 @@ enum OrganizationRole {
   AGENT
 }
 
+enum MembershipStatus {
+  ACTIVE
+  SUSPENDED
+}
+
 enum TicketStatus {
   OPEN
   IN_PROGRESS
@@ -53,6 +58,32 @@ enum MessageSenderType {
   SYSTEM
 }
 
+enum NotificationType {
+  TICKET_CREATED
+  TICKET_ASSIGNED
+  TICKET_REASSIGNED
+  TICKET_STATUS_CHANGED
+  TICKET_PRIORITY_CHANGED
+  NEW_TICKET_MESSAGE
+  SLA_WARNING
+  SLA_BREACHED
+  AGENT_INVITED
+  SYSTEM
+}
+
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum DocumentIngestionStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
 // -------------------------
 // ORGANIZATION
 // -------------------------
@@ -64,10 +95,18 @@ model Organization {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  members      OrganizationMember[]
-  customers    Customer[]
-  tickets      Ticket[]
-  authSessions AuthSession[]
+  members             OrganizationMember[]
+  customers           Customer[]
+  tickets             Ticket[]
+  authSessions        AuthSession[]
+  invitations         OrganizationInvitation[]
+  notifications       Notification[]
+  slaPolicies         SLAPolicy[]
+  ticketSLAs          TicketSLA[]
+  knowledgeArticles   KnowledgeArticle[]
+  knowledgeCategories KnowledgeCategory[]
+  knowledgeTags       KnowledgeTag[]
+  knowledgeDocuments  KnowledgeDocument[]
 
   @@map("organizations")
 }
@@ -87,10 +126,15 @@ model User {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  memberships     OrganizationMember[]
-  assignedTickets Ticket[]             @relation("TicketAssignee")
-  messages        TicketMessage[]      @relation("UserMessages")
-  authSessions    AuthSession[]
+  memberships                OrganizationMember[]
+  assignedTickets            Ticket[]                 @relation("TicketAssignee")
+  messages                   TicketMessage[]          @relation("UserMessages")
+  authSessions               AuthSession[]
+  sentInvitations            OrganizationInvitation[] @relation("InvitationInviter")
+  notifications              Notification[]           @relation("NotificationRecipient")
+  authoredKnowledgeArticles  KnowledgeArticle[]       @relation("ArticleAuthor")
+  updatedKnowledgeArticles   KnowledgeArticle[]       @relation("ArticleUpdater")
+  uploadedKnowledgeDocuments KnowledgeDocument[]      @relation("DocumentUploader")
 
   @@map("users")
 }
@@ -104,6 +148,7 @@ model OrganizationMember {
   organizationId String           @map("organization_id") @db.Uuid
   userId         String           @map("user_id") @db.Uuid
   role           OrganizationRole @default(AGENT)
+  status         MembershipStatus @default(ACTIVE)
   joinedAt       DateTime         @default(now()) @map("joined_at")
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
@@ -111,7 +156,31 @@ model OrganizationMember {
 
   @@unique([organizationId, userId])
   @@index([userId])
+  @@index([organizationId, role, status])
   @@map("organization_members")
+}
+
+model OrganizationInvitation {
+  id              String           @id @default(uuid()) @db.Uuid
+  organizationId  String           @map("organization_id") @db.Uuid
+  email           String
+  firstName       String           @map("first_name")
+  lastName        String           @map("last_name")
+  role            OrganizationRole
+  tokenHash       String           @unique @map("token_hash")
+  invitedByUserId String           @map("invited_by_user_id") @db.Uuid
+  createdAt       DateTime         @default(now()) @map("created_at")
+  expiresAt       DateTime         @map("expires_at")
+  acceptedAt      DateTime?        @map("accepted_at")
+  revokedAt       DateTime?        @map("revoked_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  invitedBy    User         @relation("InvitationInviter", fields: [invitedByUserId], references: [id], onDelete: Restrict)
+
+  @@index([organizationId, email, expiresAt])
+  @@index([organizationId, acceptedAt, revokedAt])
+  @@index([expiresAt])
+  @@map("organization_invitations")
 }
 
 // -------------------------
@@ -157,10 +226,12 @@ model Ticket {
   updatedAt  DateTime  @updatedAt @map("updated_at")
   resolvedAt DateTime? @map("resolved_at")
 
-  organization Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  customer     Customer        @relation(fields: [customerId], references: [id], onDelete: Restrict)
-  assignedTo   User?           @relation("TicketAssignee", fields: [assignedToUserId], references: [id], onDelete: SetNull)
-  messages     TicketMessage[]
+  organization  Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer      Customer        @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  assignedTo    User?           @relation("TicketAssignee", fields: [assignedToUserId], references: [id], onDelete: SetNull)
+  messages      TicketMessage[]
+  notifications Notification[]
+  sla           TicketSLA?
 
   @@index([organizationId, status])
   @@index([organizationId, priority])
@@ -190,6 +261,213 @@ model TicketMessage {
 
   @@index([ticketId, createdAt])
   @@map("ticket_messages")
+}
+
+model Notification {
+  id               String           @id @default(uuid()) @db.Uuid
+  organizationId   String           @map("organization_id") @db.Uuid
+  recipientUserId  String           @map("recipient_user_id") @db.Uuid
+  ticketId         String?          @map("ticket_id") @db.Uuid
+  type             NotificationType
+  title            String           @db.VarChar(160)
+  message          String           @db.VarChar(1000)
+  isRead           Boolean          @default(false) @map("is_read")
+  readAt           DateTime?        @map("read_at")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  metadata         Json?
+  deduplicationKey String?          @map("deduplication_key") @db.VarChar(200)
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  recipient    User         @relation("NotificationRecipient", fields: [recipientUserId], references: [id], onDelete: Cascade)
+  ticket       Ticket?      @relation(fields: [ticketId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, recipientUserId, deduplicationKey])
+  @@index([recipientUserId, organizationId, createdAt])
+  @@index([recipientUserId, isRead])
+  @@index([organizationId, createdAt])
+  @@index([ticketId])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model SLAPolicy {
+  id                      String         @id @default(uuid()) @db.Uuid
+  organizationId          String         @map("organization_id") @db.Uuid
+  name                    String         @db.VarChar(120)
+  priority                TicketPriority
+  firstResponseMinutes    Int            @map("first_response_minutes")
+  resolutionMinutes       Int            @map("resolution_minutes")
+  warningThresholdPercent Int            @default(80) @map("warning_threshold_percent")
+  isActive                Boolean        @default(true) @map("is_active")
+  createdAt               DateTime       @default(now()) @map("created_at")
+  updatedAt               DateTime       @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  tickets      TicketSLA[]
+
+  @@unique([organizationId, priority])
+  @@index([organizationId, isActive])
+  @@map("sla_policies")
+}
+
+model TicketSLA {
+  id                         String    @id @default(uuid()) @db.Uuid
+  organizationId             String    @map("organization_id") @db.Uuid
+  ticketId                   String    @unique @map("ticket_id") @db.Uuid
+  policyId                   String?   @map("policy_id") @db.Uuid
+  firstResponseMinutes       Int       @map("first_response_minutes")
+  resolutionMinutes          Int       @map("resolution_minutes")
+  warningThresholdPercent    Int       @map("warning_threshold_percent")
+  firstResponseDueAt         DateTime  @map("first_response_due_at")
+  resolutionDueAt            DateTime  @map("resolution_due_at")
+  firstRespondedAt           DateTime? @map("first_responded_at")
+  resolvedAt                 DateTime? @map("resolved_at")
+  firstResponseBreachedAt    DateTime? @map("first_response_breached_at")
+  resolutionBreachedAt       DateTime? @map("resolution_breached_at")
+  firstResponseWarningSentAt DateTime? @map("first_response_warning_sent_at")
+  resolutionWarningSentAt    DateTime? @map("resolution_warning_sent_at")
+  createdAt                  DateTime  @default(now()) @map("created_at")
+  updatedAt                  DateTime  @updatedAt @map("updated_at")
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  ticket       Ticket       @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  policy       SLAPolicy?   @relation(fields: [policyId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, firstResponseDueAt])
+  @@index([organizationId, resolutionDueAt])
+  @@index([policyId])
+  @@map("ticket_slas")
+}
+
+model KnowledgeArticle {
+  id              String        @id @default(uuid()) @db.Uuid
+  organizationId  String        @map("organization_id") @db.Uuid
+  categoryId      String?       @map("category_id") @db.Uuid
+  createdByUserId String        @map("created_by_user_id") @db.Uuid
+  updatedByUserId String?       @map("updated_by_user_id") @db.Uuid
+  title           String        @db.VarChar(200)
+  slug            String        @db.VarChar(220)
+  summary         String?       @db.VarChar(500)
+  content         String        @db.Text
+  status          ArticleStatus @default(DRAFT)
+  publishedAt     DateTime?     @map("published_at")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  organization Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  category     KnowledgeCategory?    @relation(fields: [organizationId, categoryId], references: [organizationId, id], onDelete: Restrict)
+  createdBy    User                  @relation("ArticleAuthor", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  updatedBy    User?                 @relation("ArticleUpdater", fields: [updatedByUserId], references: [id], onDelete: SetNull)
+  tags         KnowledgeArticleTag[]
+  documents    KnowledgeDocument[]
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, slug])
+  @@index([organizationId, status, updatedAt])
+  @@index([organizationId, categoryId])
+  @@index([createdByUserId])
+  @@index([createdAt])
+  @@map("knowledge_articles")
+}
+
+model KnowledgeCategory {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  name           String   @db.VarChar(120)
+  slug           String   @db.VarChar(140)
+  description    String?  @db.VarChar(500)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  organization Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  articles     KnowledgeArticle[]
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, name])
+  @@unique([organizationId, slug])
+  @@index([organizationId, createdAt])
+  @@map("knowledge_categories")
+}
+
+model KnowledgeTag {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  name           String   @db.VarChar(80)
+  slug           String   @db.VarChar(100)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  organization Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  articles     KnowledgeArticleTag[]
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, name])
+  @@unique([organizationId, slug])
+  @@index([organizationId, createdAt])
+  @@map("knowledge_tags")
+}
+
+model KnowledgeArticleTag {
+  organizationId String @map("organization_id") @db.Uuid
+  articleId      String @map("article_id") @db.Uuid
+  tagId          String @map("tag_id") @db.Uuid
+
+  article KnowledgeArticle @relation(fields: [organizationId, articleId], references: [organizationId, id], onDelete: Cascade)
+  tag     KnowledgeTag     @relation(fields: [organizationId, tagId], references: [organizationId, id], onDelete: Cascade)
+
+  @@id([organizationId, articleId, tagId])
+  @@index([organizationId, tagId])
+  @@map("knowledge_article_tags")
+}
+
+model KnowledgeDocument {
+  id               String                  @id @default(uuid()) @db.Uuid
+  organizationId   String                  @map("organization_id") @db.Uuid
+  articleId        String?                 @map("article_id") @db.Uuid
+  uploadedByUserId String                  @map("uploaded_by_user_id") @db.Uuid
+  originalName     String                  @map("original_name") @db.VarChar(255)
+  storageKey       String                  @unique @map("storage_key") @db.VarChar(100)
+  mimeType         String                  @map("mime_type") @db.VarChar(150)
+  sizeBytes        BigInt                  @map("size_bytes")
+  checksumSha256   String                  @map("checksum_sha256") @db.Char(64)
+  ingestionStatus  DocumentIngestionStatus @default(PENDING) @map("ingestion_status")
+  processingStartedAt   DateTime? @map("processing_started_at")
+  processingCompletedAt DateTime? @map("processing_completed_at")
+  processingError       String?   @map("processing_error") @db.VarChar(500)
+  chunkCount            Int       @default(0) @map("chunk_count")
+  createdAt        DateTime                @default(now()) @map("created_at")
+  updatedAt        DateTime                @updatedAt @map("updated_at")
+
+  organization Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  article      KnowledgeArticle? @relation(fields: [articleId], references: [id], onDelete: SetNull)
+  uploadedBy   User              @relation("DocumentUploader", fields: [uploadedByUserId], references: [id], onDelete: Restrict)
+
+  @@unique([organizationId, checksumSha256])
+  @@index([organizationId, createdAt])
+  @@index([organizationId, articleId])
+  @@index([uploadedByUserId])
+  @@index([ingestionStatus])
+  @@map("knowledge_documents")
+}
+
+model KnowledgeChunk {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  documentId     String   @map("document_id") @db.Uuid
+  articleId      String?  @map("article_id") @db.Uuid
+  chunkIndex     Int      @map("chunk_index")
+  content        String   @db.Text
+  characterCount Int      @map("character_count")
+  tokenCount     Int      @map("token_count")
+  contentSha256  String   @map("content_sha256") @db.Char(64)
+  embedding      Unsupported("vector(1536)")?
+  embeddingLocal Unsupported("vector(384)")? @map("embedding_local")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@unique([documentId, chunkIndex])
+  @@index([organizationId, documentId])
+  @@index([articleId])
+  @@map("knowledge_chunks")
 }
 
 // -------------------------

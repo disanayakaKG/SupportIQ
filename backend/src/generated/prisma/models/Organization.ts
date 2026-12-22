@@ -186,6 +186,14 @@ export type OrganizationWhereInput = {
   customers?: Prisma.CustomerListRelationFilter
   tickets?: Prisma.TicketListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
+  invitations?: Prisma.OrganizationInvitationListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
+  slaPolicies?: Prisma.SLAPolicyListRelationFilter
+  ticketSLAs?: Prisma.TicketSLAListRelationFilter
+  knowledgeArticles?: Prisma.KnowledgeArticleListRelationFilter
+  knowledgeCategories?: Prisma.KnowledgeCategoryListRelationFilter
+  knowledgeTags?: Prisma.KnowledgeTagListRelationFilter
+  knowledgeDocuments?: Prisma.KnowledgeDocumentListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -198,6 +206,14 @@ export type OrganizationOrderByWithRelationInput = {
   customers?: Prisma.CustomerOrderByRelationAggregateInput
   tickets?: Prisma.TicketOrderByRelationAggregateInput
   authSessions?: Prisma.AuthSessionOrderByRelationAggregateInput
+  invitations?: Prisma.OrganizationInvitationOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  slaPolicies?: Prisma.SLAPolicyOrderByRelationAggregateInput
+  ticketSLAs?: Prisma.TicketSLAOrderByRelationAggregateInput
+  knowledgeArticles?: Prisma.KnowledgeArticleOrderByRelationAggregateInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryOrderByRelationAggregateInput
+  knowledgeTags?: Prisma.KnowledgeTagOrderByRelationAggregateInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -213,6 +229,14 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   customers?: Prisma.CustomerListRelationFilter
   tickets?: Prisma.TicketListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
+  invitations?: Prisma.OrganizationInvitationListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
+  slaPolicies?: Prisma.SLAPolicyListRelationFilter
+  ticketSLAs?: Prisma.TicketSLAListRelationFilter
+  knowledgeArticles?: Prisma.KnowledgeArticleListRelationFilter
+  knowledgeCategories?: Prisma.KnowledgeCategoryListRelationFilter
+  knowledgeTags?: Prisma.KnowledgeTagListRelationFilter
+  knowledgeDocuments?: Prisma.KnowledgeDocumentListRelationFilter
 }, "id" | "slug">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -247,6 +271,14 @@ export type OrganizationCreateInput = {
   customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
   tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -259,6 +291,14 @@ export type OrganizationUncheckedCreateInput = {
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -271,6 +311,14 @@ export type OrganizationUpdateInput = {
   customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -283,6 +331,14 @@ export type OrganizationUncheckedUpdateInput = {
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -360,6 +416,20 @@ export type OrganizationUpdateOneRequiredWithoutMembersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutMembersInput, Prisma.OrganizationUpdateWithoutMembersInput>, Prisma.OrganizationUncheckedUpdateWithoutMembersInput>
 }
 
+export type OrganizationCreateNestedOneWithoutInvitationsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvitationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutInvitationsInput
+  upsert?: Prisma.OrganizationUpsertWithoutInvitationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvitationsInput, Prisma.OrganizationUpdateWithoutInvitationsInput>, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
+}
+
 export type OrganizationCreateNestedOneWithoutCustomersInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCustomersInput, Prisma.OrganizationUncheckedCreateWithoutCustomersInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCustomersInput
@@ -388,6 +458,104 @@ export type OrganizationUpdateOneRequiredWithoutTicketsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutTicketsInput, Prisma.OrganizationUpdateWithoutTicketsInput>, Prisma.OrganizationUncheckedUpdateWithoutTicketsInput>
 }
 
+export type OrganizationCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutNotificationsInput, Prisma.OrganizationUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutNotificationsInput, Prisma.OrganizationUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.OrganizationUpsertWithoutNotificationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutNotificationsInput, Prisma.OrganizationUpdateWithoutNotificationsInput>, Prisma.OrganizationUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutSlaPoliciesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSlaPoliciesInput, Prisma.OrganizationUncheckedCreateWithoutSlaPoliciesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSlaPoliciesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutSlaPoliciesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutSlaPoliciesInput, Prisma.OrganizationUncheckedCreateWithoutSlaPoliciesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutSlaPoliciesInput
+  upsert?: Prisma.OrganizationUpsertWithoutSlaPoliciesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutSlaPoliciesInput, Prisma.OrganizationUpdateWithoutSlaPoliciesInput>, Prisma.OrganizationUncheckedUpdateWithoutSlaPoliciesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutTicketSLAsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutTicketSLAsInput, Prisma.OrganizationUncheckedCreateWithoutTicketSLAsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutTicketSLAsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutTicketSLAsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutTicketSLAsInput, Prisma.OrganizationUncheckedCreateWithoutTicketSLAsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutTicketSLAsInput
+  upsert?: Prisma.OrganizationUpsertWithoutTicketSLAsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutTicketSLAsInput, Prisma.OrganizationUpdateWithoutTicketSLAsInput>, Prisma.OrganizationUncheckedUpdateWithoutTicketSLAsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutKnowledgeArticlesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeArticlesInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeArticlesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutKnowledgeArticlesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutKnowledgeArticlesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeArticlesInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeArticlesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutKnowledgeArticlesInput
+  upsert?: Prisma.OrganizationUpsertWithoutKnowledgeArticlesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutKnowledgeArticlesInput, Prisma.OrganizationUpdateWithoutKnowledgeArticlesInput>, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeArticlesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutKnowledgeCategoriesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeCategoriesInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeCategoriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutKnowledgeCategoriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutKnowledgeCategoriesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeCategoriesInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeCategoriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutKnowledgeCategoriesInput
+  upsert?: Prisma.OrganizationUpsertWithoutKnowledgeCategoriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutKnowledgeCategoriesInput, Prisma.OrganizationUpdateWithoutKnowledgeCategoriesInput>, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeCategoriesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutKnowledgeTagsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeTagsInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeTagsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutKnowledgeTagsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutKnowledgeTagsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeTagsInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeTagsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutKnowledgeTagsInput
+  upsert?: Prisma.OrganizationUpsertWithoutKnowledgeTagsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutKnowledgeTagsInput, Prisma.OrganizationUpdateWithoutKnowledgeTagsInput>, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeTagsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutKnowledgeDocumentsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeDocumentsInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeDocumentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutKnowledgeDocumentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutKnowledgeDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeDocumentsInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeDocumentsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutKnowledgeDocumentsInput
+  upsert?: Prisma.OrganizationUpsertWithoutKnowledgeDocumentsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutKnowledgeDocumentsInput, Prisma.OrganizationUpdateWithoutKnowledgeDocumentsInput>, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeDocumentsInput>
+}
+
 export type OrganizationCreateNestedOneWithoutAuthSessionsInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuthSessionsInput, Prisma.OrganizationUncheckedCreateWithoutAuthSessionsInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuthSessionsInput
@@ -411,6 +579,14 @@ export type OrganizationCreateWithoutMembersInput = {
   customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
   tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembersInput = {
@@ -422,6 +598,14 @@ export type OrganizationUncheckedCreateWithoutMembersInput = {
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembersInput = {
@@ -449,6 +633,14 @@ export type OrganizationUpdateWithoutMembersInput = {
   customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembersInput = {
@@ -460,6 +652,106 @@ export type OrganizationUncheckedUpdateWithoutMembersInput = {
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutInvitationsInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutInvitationsInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutInvitationsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
+}
+
+export type OrganizationUpsertWithoutInvitationsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvitationsInput, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutInvitationsInput, Prisma.OrganizationUncheckedCreateWithoutInvitationsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutInvitationsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutInvitationsInput, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
+}
+
+export type OrganizationUpdateWithoutInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCustomersInput = {
@@ -471,6 +763,14 @@ export type OrganizationCreateWithoutCustomersInput = {
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCustomersInput = {
@@ -482,6 +782,14 @@ export type OrganizationUncheckedCreateWithoutCustomersInput = {
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCustomersInput = {
@@ -509,6 +817,14 @@ export type OrganizationUpdateWithoutCustomersInput = {
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCustomersInput = {
@@ -520,6 +836,14 @@ export type OrganizationUncheckedUpdateWithoutCustomersInput = {
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutTicketsInput = {
@@ -531,6 +855,14 @@ export type OrganizationCreateWithoutTicketsInput = {
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutTicketsInput = {
@@ -542,6 +874,14 @@ export type OrganizationUncheckedCreateWithoutTicketsInput = {
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutTicketsInput = {
@@ -569,6 +909,14 @@ export type OrganizationUpdateWithoutTicketsInput = {
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutTicketsInput = {
@@ -580,6 +928,658 @@ export type OrganizationUncheckedUpdateWithoutTicketsInput = {
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutNotificationsInput, Prisma.OrganizationUncheckedCreateWithoutNotificationsInput>
+}
+
+export type OrganizationUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutNotificationsInput, Prisma.OrganizationUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutNotificationsInput, Prisma.OrganizationUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutNotificationsInput, Prisma.OrganizationUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type OrganizationUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutSlaPoliciesInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutSlaPoliciesInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutSlaPoliciesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSlaPoliciesInput, Prisma.OrganizationUncheckedCreateWithoutSlaPoliciesInput>
+}
+
+export type OrganizationUpsertWithoutSlaPoliciesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutSlaPoliciesInput, Prisma.OrganizationUncheckedUpdateWithoutSlaPoliciesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutSlaPoliciesInput, Prisma.OrganizationUncheckedCreateWithoutSlaPoliciesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutSlaPoliciesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutSlaPoliciesInput, Prisma.OrganizationUncheckedUpdateWithoutSlaPoliciesInput>
+}
+
+export type OrganizationUpdateWithoutSlaPoliciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutSlaPoliciesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutTicketSLAsInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutTicketSLAsInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutTicketSLAsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutTicketSLAsInput, Prisma.OrganizationUncheckedCreateWithoutTicketSLAsInput>
+}
+
+export type OrganizationUpsertWithoutTicketSLAsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutTicketSLAsInput, Prisma.OrganizationUncheckedUpdateWithoutTicketSLAsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutTicketSLAsInput, Prisma.OrganizationUncheckedCreateWithoutTicketSLAsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutTicketSLAsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutTicketSLAsInput, Prisma.OrganizationUncheckedUpdateWithoutTicketSLAsInput>
+}
+
+export type OrganizationUpdateWithoutTicketSLAsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutTicketSLAsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutKnowledgeArticlesInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutKnowledgeArticlesInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutKnowledgeArticlesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeArticlesInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeArticlesInput>
+}
+
+export type OrganizationUpsertWithoutKnowledgeArticlesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutKnowledgeArticlesInput, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeArticlesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeArticlesInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeArticlesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutKnowledgeArticlesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutKnowledgeArticlesInput, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeArticlesInput>
+}
+
+export type OrganizationUpdateWithoutKnowledgeArticlesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutKnowledgeArticlesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutKnowledgeCategoriesInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutKnowledgeCategoriesInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutKnowledgeCategoriesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeCategoriesInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeCategoriesInput>
+}
+
+export type OrganizationUpsertWithoutKnowledgeCategoriesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutKnowledgeCategoriesInput, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeCategoriesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeCategoriesInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeCategoriesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutKnowledgeCategoriesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutKnowledgeCategoriesInput, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeCategoriesInput>
+}
+
+export type OrganizationUpdateWithoutKnowledgeCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutKnowledgeCategoriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutKnowledgeTagsInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutKnowledgeTagsInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutKnowledgeTagsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeTagsInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeTagsInput>
+}
+
+export type OrganizationUpsertWithoutKnowledgeTagsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutKnowledgeTagsInput, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeTagsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeTagsInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeTagsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutKnowledgeTagsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutKnowledgeTagsInput, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeTagsInput>
+}
+
+export type OrganizationUpdateWithoutKnowledgeTagsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutKnowledgeTagsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutKnowledgeDocumentsInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutKnowledgeDocumentsInput = {
+  id?: string
+  name: string
+  slug: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
+  tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutKnowledgeDocumentsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeDocumentsInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeDocumentsInput>
+}
+
+export type OrganizationUpsertWithoutKnowledgeDocumentsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutKnowledgeDocumentsInput, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeDocumentsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutKnowledgeDocumentsInput, Prisma.OrganizationUncheckedCreateWithoutKnowledgeDocumentsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutKnowledgeDocumentsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutKnowledgeDocumentsInput, Prisma.OrganizationUncheckedUpdateWithoutKnowledgeDocumentsInput>
+}
+
+export type OrganizationUpdateWithoutKnowledgeDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutKnowledgeDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
+  tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAuthSessionsInput = {
@@ -591,6 +1591,14 @@ export type OrganizationCreateWithoutAuthSessionsInput = {
   members?: Prisma.OrganizationMemberCreateNestedManyWithoutOrganizationInput
   customers?: Prisma.CustomerCreateNestedManyWithoutOrganizationInput
   tickets?: Prisma.TicketCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLACreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAuthSessionsInput = {
@@ -602,6 +1610,14 @@ export type OrganizationUncheckedCreateWithoutAuthSessionsInput = {
   members?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutOrganizationInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutOrganizationInput
   tickets?: Prisma.TicketUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedCreateNestedManyWithoutOrganizationInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedCreateNestedManyWithoutOrganizationInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAuthSessionsInput = {
@@ -629,6 +1645,14 @@ export type OrganizationUpdateWithoutAuthSessionsInput = {
   members?: Prisma.OrganizationMemberUpdateManyWithoutOrganizationNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutOrganizationNestedInput
   tickets?: Prisma.TicketUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAuthSessionsInput = {
@@ -640,6 +1664,14 @@ export type OrganizationUncheckedUpdateWithoutAuthSessionsInput = {
   members?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutOrganizationNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutOrganizationNestedInput
   tickets?: Prisma.TicketUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  slaPolicies?: Prisma.SLAPolicyUncheckedUpdateManyWithoutOrganizationNestedInput
+  ticketSLAs?: Prisma.TicketSLAUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeCategories?: Prisma.KnowledgeCategoryUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeTags?: Prisma.KnowledgeTagUncheckedUpdateManyWithoutOrganizationNestedInput
+  knowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -652,6 +1684,14 @@ export type OrganizationCountOutputType = {
   customers: number
   tickets: number
   authSessions: number
+  invitations: number
+  notifications: number
+  slaPolicies: number
+  ticketSLAs: number
+  knowledgeArticles: number
+  knowledgeCategories: number
+  knowledgeTags: number
+  knowledgeDocuments: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -659,6 +1699,14 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   customers?: boolean | OrganizationCountOutputTypeCountCustomersArgs
   tickets?: boolean | OrganizationCountOutputTypeCountTicketsArgs
   authSessions?: boolean | OrganizationCountOutputTypeCountAuthSessionsArgs
+  invitations?: boolean | OrganizationCountOutputTypeCountInvitationsArgs
+  notifications?: boolean | OrganizationCountOutputTypeCountNotificationsArgs
+  slaPolicies?: boolean | OrganizationCountOutputTypeCountSlaPoliciesArgs
+  ticketSLAs?: boolean | OrganizationCountOutputTypeCountTicketSLAsArgs
+  knowledgeArticles?: boolean | OrganizationCountOutputTypeCountKnowledgeArticlesArgs
+  knowledgeCategories?: boolean | OrganizationCountOutputTypeCountKnowledgeCategoriesArgs
+  knowledgeTags?: boolean | OrganizationCountOutputTypeCountKnowledgeTagsArgs
+  knowledgeDocuments?: boolean | OrganizationCountOutputTypeCountKnowledgeDocumentsArgs
 }
 
 /**
@@ -699,6 +1747,62 @@ export type OrganizationCountOutputTypeCountAuthSessionsArgs<ExtArgs extends run
   where?: Prisma.AuthSessionWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationInvitationWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountSlaPoliciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SLAPolicyWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountTicketSLAsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TicketSLAWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountKnowledgeArticlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KnowledgeArticleWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountKnowledgeCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KnowledgeCategoryWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountKnowledgeTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KnowledgeTagWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountKnowledgeDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KnowledgeDocumentWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -710,6 +1814,14 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   customers?: boolean | Prisma.Organization$customersArgs<ExtArgs>
   tickets?: boolean | Prisma.Organization$ticketsArgs<ExtArgs>
   authSessions?: boolean | Prisma.Organization$authSessionsArgs<ExtArgs>
+  invitations?: boolean | Prisma.Organization$invitationsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Organization$notificationsArgs<ExtArgs>
+  slaPolicies?: boolean | Prisma.Organization$slaPoliciesArgs<ExtArgs>
+  ticketSLAs?: boolean | Prisma.Organization$ticketSLAsArgs<ExtArgs>
+  knowledgeArticles?: boolean | Prisma.Organization$knowledgeArticlesArgs<ExtArgs>
+  knowledgeCategories?: boolean | Prisma.Organization$knowledgeCategoriesArgs<ExtArgs>
+  knowledgeTags?: boolean | Prisma.Organization$knowledgeTagsArgs<ExtArgs>
+  knowledgeDocuments?: boolean | Prisma.Organization$knowledgeDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -743,6 +1855,14 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   customers?: boolean | Prisma.Organization$customersArgs<ExtArgs>
   tickets?: boolean | Prisma.Organization$ticketsArgs<ExtArgs>
   authSessions?: boolean | Prisma.Organization$authSessionsArgs<ExtArgs>
+  invitations?: boolean | Prisma.Organization$invitationsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Organization$notificationsArgs<ExtArgs>
+  slaPolicies?: boolean | Prisma.Organization$slaPoliciesArgs<ExtArgs>
+  ticketSLAs?: boolean | Prisma.Organization$ticketSLAsArgs<ExtArgs>
+  knowledgeArticles?: boolean | Prisma.Organization$knowledgeArticlesArgs<ExtArgs>
+  knowledgeCategories?: boolean | Prisma.Organization$knowledgeCategoriesArgs<ExtArgs>
+  knowledgeTags?: boolean | Prisma.Organization$knowledgeTagsArgs<ExtArgs>
+  knowledgeDocuments?: boolean | Prisma.Organization$knowledgeDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -755,6 +1875,14 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     customers: Prisma.$CustomerPayload<ExtArgs>[]
     tickets: Prisma.$TicketPayload<ExtArgs>[]
     authSessions: Prisma.$AuthSessionPayload<ExtArgs>[]
+    invitations: Prisma.$OrganizationInvitationPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    slaPolicies: Prisma.$SLAPolicyPayload<ExtArgs>[]
+    ticketSLAs: Prisma.$TicketSLAPayload<ExtArgs>[]
+    knowledgeArticles: Prisma.$KnowledgeArticlePayload<ExtArgs>[]
+    knowledgeCategories: Prisma.$KnowledgeCategoryPayload<ExtArgs>[]
+    knowledgeTags: Prisma.$KnowledgeTagPayload<ExtArgs>[]
+    knowledgeDocuments: Prisma.$KnowledgeDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1160,6 +2288,14 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   customers<T extends Prisma.Organization$customersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$customersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tickets<T extends Prisma.Organization$ticketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$ticketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authSessions<T extends Prisma.Organization$authSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$authSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invitations<T extends Prisma.Organization$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.Organization$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  slaPolicies<T extends Prisma.Organization$slaPoliciesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$slaPoliciesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SLAPolicyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ticketSLAs<T extends Prisma.Organization$ticketSLAsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$ticketSLAsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketSLAPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  knowledgeArticles<T extends Prisma.Organization$knowledgeArticlesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$knowledgeArticlesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KnowledgeArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  knowledgeCategories<T extends Prisma.Organization$knowledgeCategoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$knowledgeCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KnowledgeCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  knowledgeTags<T extends Prisma.Organization$knowledgeTagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$knowledgeTagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KnowledgeTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  knowledgeDocuments<T extends Prisma.Organization$knowledgeDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$knowledgeDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KnowledgeDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1680,6 +2816,198 @@ export type Organization$authSessionsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.AuthSessionScalarFieldEnum | Prisma.AuthSessionScalarFieldEnum[]
+}
+
+/**
+ * Organization.invitations
+ */
+export type Organization$invitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationInvitation
+   */
+  select?: Prisma.OrganizationInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationInvitation
+   */
+  omit?: Prisma.OrganizationInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInvitationInclude<ExtArgs> | null
+  where?: Prisma.OrganizationInvitationWhereInput
+  orderBy?: Prisma.OrganizationInvitationOrderByWithRelationInput | Prisma.OrganizationInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationInvitationScalarFieldEnum | Prisma.OrganizationInvitationScalarFieldEnum[]
+}
+
+/**
+ * Organization.notifications
+ */
+export type Organization$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Organization.slaPolicies
+ */
+export type Organization$slaPoliciesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SLAPolicy
+   */
+  select?: Prisma.SLAPolicySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SLAPolicy
+   */
+  omit?: Prisma.SLAPolicyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SLAPolicyInclude<ExtArgs> | null
+  where?: Prisma.SLAPolicyWhereInput
+  orderBy?: Prisma.SLAPolicyOrderByWithRelationInput | Prisma.SLAPolicyOrderByWithRelationInput[]
+  cursor?: Prisma.SLAPolicyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SLAPolicyScalarFieldEnum | Prisma.SLAPolicyScalarFieldEnum[]
+}
+
+/**
+ * Organization.ticketSLAs
+ */
+export type Organization$ticketSLAsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TicketSLA
+   */
+  select?: Prisma.TicketSLASelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TicketSLA
+   */
+  omit?: Prisma.TicketSLAOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketSLAInclude<ExtArgs> | null
+  where?: Prisma.TicketSLAWhereInput
+  orderBy?: Prisma.TicketSLAOrderByWithRelationInput | Prisma.TicketSLAOrderByWithRelationInput[]
+  cursor?: Prisma.TicketSLAWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TicketSLAScalarFieldEnum | Prisma.TicketSLAScalarFieldEnum[]
+}
+
+/**
+ * Organization.knowledgeArticles
+ */
+export type Organization$knowledgeArticlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KnowledgeArticle
+   */
+  select?: Prisma.KnowledgeArticleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KnowledgeArticle
+   */
+  omit?: Prisma.KnowledgeArticleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KnowledgeArticleInclude<ExtArgs> | null
+  where?: Prisma.KnowledgeArticleWhereInput
+  orderBy?: Prisma.KnowledgeArticleOrderByWithRelationInput | Prisma.KnowledgeArticleOrderByWithRelationInput[]
+  cursor?: Prisma.KnowledgeArticleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KnowledgeArticleScalarFieldEnum | Prisma.KnowledgeArticleScalarFieldEnum[]
+}
+
+/**
+ * Organization.knowledgeCategories
+ */
+export type Organization$knowledgeCategoriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KnowledgeCategory
+   */
+  select?: Prisma.KnowledgeCategorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KnowledgeCategory
+   */
+  omit?: Prisma.KnowledgeCategoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KnowledgeCategoryInclude<ExtArgs> | null
+  where?: Prisma.KnowledgeCategoryWhereInput
+  orderBy?: Prisma.KnowledgeCategoryOrderByWithRelationInput | Prisma.KnowledgeCategoryOrderByWithRelationInput[]
+  cursor?: Prisma.KnowledgeCategoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KnowledgeCategoryScalarFieldEnum | Prisma.KnowledgeCategoryScalarFieldEnum[]
+}
+
+/**
+ * Organization.knowledgeTags
+ */
+export type Organization$knowledgeTagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KnowledgeTag
+   */
+  select?: Prisma.KnowledgeTagSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KnowledgeTag
+   */
+  omit?: Prisma.KnowledgeTagOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KnowledgeTagInclude<ExtArgs> | null
+  where?: Prisma.KnowledgeTagWhereInput
+  orderBy?: Prisma.KnowledgeTagOrderByWithRelationInput | Prisma.KnowledgeTagOrderByWithRelationInput[]
+  cursor?: Prisma.KnowledgeTagWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KnowledgeTagScalarFieldEnum | Prisma.KnowledgeTagScalarFieldEnum[]
+}
+
+/**
+ * Organization.knowledgeDocuments
+ */
+export type Organization$knowledgeDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KnowledgeDocument
+   */
+  select?: Prisma.KnowledgeDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KnowledgeDocument
+   */
+  omit?: Prisma.KnowledgeDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KnowledgeDocumentInclude<ExtArgs> | null
+  where?: Prisma.KnowledgeDocumentWhereInput
+  orderBy?: Prisma.KnowledgeDocumentOrderByWithRelationInput | Prisma.KnowledgeDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.KnowledgeDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KnowledgeDocumentScalarFieldEnum | Prisma.KnowledgeDocumentScalarFieldEnum[]
 }
 
 /**

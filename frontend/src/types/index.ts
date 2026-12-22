@@ -1,0 +1,84 @@
+export type User = { id: string; email: string; firstName: string; lastName: string };
+export type Organization = { id: string; name: string; slug: string };
+export type Session = { accessToken: string; user: User; organization: Organization; role: string };
+export type KnowledgeAnswerSource = { reference: string; documentId: string; documentName: string; articleId: string | null; articleTitle: string | null; chunkIndex: number; similarity: number };
+export type KnowledgeAnswer = { question: string; answer: string; sources: KnowledgeAnswerSource[]; totalSources: number; model: string };
+export type Customer = { id: string; name: string; email: string; phone: string | null; createdAt: string; updatedAt: string };
+export type TicketStatus = 'OPEN' | 'IN_PROGRESS' | 'WAITING_FOR_CUSTOMER' | 'RESOLVED' | 'CLOSED';
+export type TicketPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
+export type TicketChannel = 'WEB' | 'EMAIL' | 'CHAT' | 'API';
+export type TicketCustomer = Pick<Customer, 'id' | 'name' | 'email'>;
+export type TicketAgent = Pick<User, 'id' | 'firstName' | 'lastName' | 'email'>;
+export type Ticket = {
+  id: string; organizationId: string; customerId: string; assignedToUserId: string | null;
+  subject: string; description: string; status: TicketStatus; priority: TicketPriority; channel: TicketChannel;
+  createdAt: string; updatedAt: string; resolvedAt: string | null;
+  customer: TicketCustomer; assignedTo: TicketAgent | null; _count: { messages: number };
+};
+export type CreateTicketRequest = Pick<Ticket, 'customerId' | 'subject' | 'description'> & Partial<Pick<Ticket, 'priority' | 'channel'>>;
+export type UpdateTicketRequest = Partial<Pick<Ticket, 'subject' | 'description' | 'channel'>>;
+export type UpdateTicketStatusRequest = { status: TicketStatus };
+export type UpdateTicketPriorityRequest = { priority: TicketPriority };
+export type AssignTicketRequest = { assignedToUserId: string | null };
+export type TicketPaginationMeta = { totalCount: number; currentPage: number; limit: number; totalPages: number };
+export type TicketListResponse = { data: Ticket[]; meta: TicketPaginationMeta };
+export type TicketQuery = Partial<Pick<Ticket, 'status' | 'priority' | 'channel' | 'customerId' | 'assignedToUserId'>> & {
+  page?: number; limit?: number; search?: string; sortBy?: 'createdAt' | 'updatedAt' | 'subject' | 'status' | 'priority'; sortOrder?: 'asc' | 'desc';
+};
+export type TicketMessageSenderType = 'CUSTOMER' | 'AGENT' | 'AI' | 'SYSTEM';
+export type TicketMessageSender = { id: string; name: string; email: string } | { type: 'AI' | 'SYSTEM' } | null;
+export type TicketMessage = { id: string; ticketId: string; senderType: TicketMessageSenderType; body: string; createdAt: string; sender: TicketMessageSender };
+export type TicketMessagePagination = TicketPaginationMeta;
+export type TicketMessagesResponse = { data: TicketMessage[]; meta: TicketMessagePagination };
+export type CreateTicketMessageRequest = { body: string };
+export type OrganizationRole = 'OWNER' | 'ADMIN' | 'AGENT';
+export type MembershipStatus = 'ACTIVE' | 'SUSPENDED';
+export type OrganizationMember = {
+  userId: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  role: OrganizationRole;
+  status: MembershipStatus;
+  joinedAt: string;
+  assignedTicketCount: number;
+  openTicketCount: number;
+};
+export type Agent = OrganizationMember;
+export type AgentDetails = OrganizationMember;
+export type InviteAgentRequest = { firstName: string; lastName: string; email: string; role: 'ADMIN' | 'AGENT' };
+export type InviteAgentResponse = {
+  invitation: { id: string; email: string; role: OrganizationRole; createdAt: string; expiresAt: string };
+  delivery: { mode: 'development'; invitationUrl: string; token: string };
+};
+export type AcceptInvitationRequest = { token: string; password?: string };
+export type AcceptInvitationResponse = { message: string; email: string; organizationId: string; role: OrganizationRole; joinedAt: string; createdAccount: boolean };
+export type UpdateAgentRoleRequest = { role: 'ADMIN' | 'AGENT' };
+export type UpdateAgentStatusRequest = { status: MembershipStatus };
+export type AgentPaginationMeta = TicketPaginationMeta;
+export type AgentListResponse = { data: Agent[]; meta: AgentPaginationMeta };
+export type AgentQuery = {
+  page?: number; limit?: number; search?: string; role?: OrganizationRole; status?: MembershipStatus;
+  sortBy?: 'joinedAt' | 'email' | 'firstName' | 'lastName' | 'role' | 'status'; sortOrder?: 'asc' | 'desc';
+};
+export type NotificationType = 'TICKET_CREATED' | 'TICKET_ASSIGNED' | 'TICKET_REASSIGNED' | 'TICKET_STATUS_CHANGED' | 'TICKET_PRIORITY_CHANGED' | 'NEW_TICKET_MESSAGE' | 'SLA_WARNING' | 'SLA_BREACHED' | 'AGENT_INVITED' | 'SYSTEM';
+export type NotificationMetadata = Record<string, string | number | boolean | null>;
+export type Notification = { id: string; type: NotificationType; title: string; message: string; ticketId: string | null; isRead: boolean; readAt: string | null; createdAt: string; metadata: NotificationMetadata | null };
+export type NotificationPaginationMeta = TicketPaginationMeta;
+export type NotificationsListResponse = { data: Notification[]; meta: NotificationPaginationMeta };
+export type UnreadNotificationCount = { unreadCount: number };
+export type NotificationQuery = { page?: number; limit?: number; isRead?: boolean; type?: NotificationType; sortOrder?: 'asc' | 'desc' };
+export type SLAPolicy = { id: string; organizationId: string; name: string; priority: TicketPriority; firstResponseMinutes: number; resolutionMinutes: number; warningThresholdPercent: number; isActive: boolean; createdAt: string; updatedAt: string };
+export type CreateSLAPolicyRequest = Pick<SLAPolicy, 'name' | 'priority' | 'firstResponseMinutes' | 'resolutionMinutes'> & { warningThresholdPercent?: number };
+export type UpdateSLAPolicyRequest = Partial<Pick<SLAPolicy, 'name' | 'firstResponseMinutes' | 'resolutionMinutes' | 'warningThresholdPercent' | 'isActive'>>;
+export type TicketSLA = { id: string; organizationId: string; ticketId: string; policyId: string | null; firstResponseMinutes: number; resolutionMinutes: number; warningThresholdPercent: number; firstResponseDueAt: string; resolutionDueAt: string; firstRespondedAt: string | null; resolvedAt: string | null; firstResponseBreachedAt: string | null; resolutionBreachedAt: string | null; firstResponseWarningSentAt: string | null; resolutionWarningSentAt: string | null; createdAt: string; updatedAt: string; policy: SLAPolicy | null };
+export type SLAReport = { total: number; responseBreaches: number; resolutionBreaches: number; responseMet: number; resolutionMet: number; responseCompliancePercent: number; resolutionCompliancePercent: number };
+export type SLAComplianceMetrics = Pick<SLAReport, 'responseCompliancePercent' | 'resolutionCompliancePercent' | 'responseMet' | 'resolutionMet'>;
+export type AgentWorkload = {
+  userId: string; totalAssignedTickets: number; openTickets: number; inProgressTickets: number;
+  waitingForCustomerTickets: number; resolvedTickets: number; closedTickets: number;
+};
+export type AgentPerformance = {
+  userId: string; period: { start: string; end: string; days: number }; assignedTickets: number;
+  completedTickets: number; completionRatePercent: number; currentStatusCounts: Partial<Record<TicketStatus, number>>; calculation: string;
+};

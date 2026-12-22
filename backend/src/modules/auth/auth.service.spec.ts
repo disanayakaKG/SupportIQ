@@ -5,6 +5,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import * as bcrypt from 'bcrypt';
 
 import { PrismaService } from '../../database/prisma.service';
+import { SessionSocketRegistry } from '../../common/realtime/session-socket-registry.service';
 import { OrganizationRole, UserStatus } from '../../generated/prisma/enums';
 import { AuthService } from './auth.service';
 import { hashRefreshToken } from './utils/token.utils';
@@ -19,6 +20,7 @@ describe('AuthService', () => {
   };
   let jwtService: { signAsync: jest.Mock };
   let configService: { get: jest.Mock };
+  let socketRegistry: { disconnectSession: jest.Mock; disconnectUserSessions: jest.Mock };
 
   beforeEach(async () => {
     prismaService = {
@@ -42,6 +44,7 @@ describe('AuthService', () => {
         return values[key] ?? defaultValue;
       }),
     };
+    socketRegistry = { disconnectSession: jest.fn(), disconnectUserSessions: jest.fn() };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -49,6 +52,7 @@ describe('AuthService', () => {
         { provide: PrismaService, useValue: prismaService },
         { provide: JwtService, useValue: jwtService },
         { provide: ConfigService, useValue: configService },
+        { provide: SessionSocketRegistry, useValue: socketRegistry },
       ],
     }).compile();
 
@@ -294,7 +298,7 @@ describe('AuthService', () => {
                   lastName: 'Lovelace',
                   status: UserStatus.ACTIVE,
                   memberships: [
-                    { organizationId: 'org-1', role: OrganizationRole.OWNER },
+                    { organizationId: 'org-1', role: OrganizationRole.OWNER, status: 'ACTIVE' },
                   ],
                 },
               },
@@ -358,7 +362,7 @@ describe('AuthService', () => {
                   lastName: 'Lovelace',
                   status: UserStatus.ACTIVE,
                   memberships: [
-                    { organizationId: 'org-1', role: OrganizationRole.OWNER },
+                    { organizationId: 'org-1', role: OrganizationRole.OWNER, status: 'ACTIVE' },
                   ],
                 },
               },
@@ -420,7 +424,7 @@ describe('AuthService', () => {
                   lastName: 'Lovelace',
                   status: UserStatus.ACTIVE,
                   memberships: [
-                    { organizationId: 'org-1', role: OrganizationRole.OWNER },
+                    { organizationId: 'org-1', role: OrganizationRole.OWNER, status: 'ACTIVE' },
                   ],
                 },
               },
@@ -481,7 +485,10 @@ describe('AuthService', () => {
     prismaService.$transaction.mockImplementation(
       async (callback: (tx: any) => Promise<any>) => {
         const tx = {
-          authSession: { updateMany: updateSessionsMock },
+          authSession: {
+            findMany: jest.fn().mockResolvedValue([{ id: 'session-1' }, { id: 'session-2' }, { id: 'session-3' }]),
+            updateMany: updateSessionsMock,
+          },
           refreshToken: { updateMany: updateTokensMock },
         };
         return callback(tx);
@@ -502,6 +509,8 @@ describe('AuthService', () => {
         where: { session: { userId: 'user-1' }, revokedAt: null },
       }),
     );
+    expect(socketRegistry.disconnectSession.mock.calls).toEqual([['session-1'], ['session-2'], ['session-3']]);
+    expect(socketRegistry.disconnectUserSessions).toHaveBeenCalledWith('user-1');
   });
 
   it('listSessions returns only safe metadata scoped to user and organization', async () => {
