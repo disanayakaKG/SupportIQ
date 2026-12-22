@@ -55,6 +55,11 @@ export type User = Prisma.UserModel
  */
 export type OrganizationMember = Prisma.OrganizationMemberModel
 /**
+ * Model OrganizationInvitation
+ * 
+ */
+export type OrganizationInvitation = Prisma.OrganizationInvitationModel
+/**
  * Model Customer
  * 
  */
@@ -69,6 +74,51 @@ export type Ticket = Prisma.TicketModel
  * 
  */
 export type TicketMessage = Prisma.TicketMessageModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
+ * Model SLAPolicy
+ * 
+ */
+export type SLAPolicy = Prisma.SLAPolicyModel
+/**
+ * Model TicketSLA
+ * 
+ */
+export type TicketSLA = Prisma.TicketSLAModel
+/**
+ * Model KnowledgeArticle
+ * 
+ */
+export type KnowledgeArticle = Prisma.KnowledgeArticleModel
+/**
+ * Model KnowledgeCategory
+ * 
+ */
+export type KnowledgeCategory = Prisma.KnowledgeCategoryModel
+/**
+ * Model KnowledgeTag
+ * 
+ */
+export type KnowledgeTag = Prisma.KnowledgeTagModel
+/**
+ * Model KnowledgeArticleTag
+ * 
+ */
+export type KnowledgeArticleTag = Prisma.KnowledgeArticleTagModel
+/**
+ * Model KnowledgeDocument
+ * 
+ */
+export type KnowledgeDocument = Prisma.KnowledgeDocumentModel
+/**
+ * Model KnowledgeChunk
+ * 
+ */
+export type KnowledgeChunk = Prisma.KnowledgeChunkModel
 /**
  * Model AuthSession
  * 

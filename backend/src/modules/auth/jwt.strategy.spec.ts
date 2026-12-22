@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { PrismaService } from '../../database/prisma.service';
-import { OrganizationRole, UserStatus } from '../../generated/prisma/enums';
+import { MembershipStatus, OrganizationRole, UserStatus } from '../../generated/prisma/enums';
 import { JwtPayload, JwtStrategy } from './jwt.strategy';
 
 describe('JwtStrategy', () => {
@@ -55,6 +55,7 @@ describe('JwtStrategy', () => {
           {
             organizationId: 'org-123',
             role: OrganizationRole.ADMIN,
+            status: MembershipStatus.ACTIVE,
           },
         ],
       },
@@ -87,10 +88,12 @@ describe('JwtStrategy', () => {
             memberships: {
               where: {
                 organizationId: 'org-123',
+                status: MembershipStatus.ACTIVE,
               },
               select: {
                 organizationId: true,
                 role: true,
+                status: true,
               },
             },
           },
@@ -151,7 +154,7 @@ describe('JwtStrategy', () => {
         id: 'user-123',
         email: 'a@b.test',
         status: UserStatus.ACTIVE,
-        memberships: [{ organizationId: 'org-123', role: OrganizationRole.OWNER }],
+        memberships: [{ organizationId: 'org-123', role: OrganizationRole.OWNER, status: MembershipStatus.ACTIVE }],
       },
     });
     await expect(
@@ -172,7 +175,7 @@ describe('JwtStrategy', () => {
         id: 'user-123',
         email: 'a@b.test',
         status: UserStatus.ACTIVE,
-        memberships: [{ organizationId: 'org-123', role: OrganizationRole.OWNER }],
+        memberships: [{ organizationId: 'org-123', role: OrganizationRole.OWNER, status: MembershipStatus.ACTIVE }],
       },
     });
     await expect(
@@ -193,7 +196,7 @@ describe('JwtStrategy', () => {
         id: 'other-user',
         email: 'other@b.test',
         status: UserStatus.ACTIVE,
-        memberships: [{ organizationId: 'org-123', role: OrganizationRole.OWNER }],
+        memberships: [{ organizationId: 'org-123', role: OrganizationRole.OWNER, status: MembershipStatus.ACTIVE }],
       },
     });
     await expect(
@@ -240,7 +243,7 @@ describe('JwtStrategy', () => {
         id: 'user-123',
         email: 'suspended@supportiq.test',
         status: UserStatus.SUSPENDED,
-        memberships: [{ organizationId: 'org-123', role: OrganizationRole.AGENT }],
+        memberships: [{ organizationId: 'org-123', role: OrganizationRole.AGENT, status: MembershipStatus.ACTIVE }],
       },
     });
 
@@ -262,7 +265,7 @@ describe('JwtStrategy', () => {
         id: 'user-123',
         email: 'invited@supportiq.test',
         status: UserStatus.INVITED,
-        memberships: [{ organizationId: 'org-123', role: OrganizationRole.AGENT }],
+        memberships: [{ organizationId: 'org-123', role: OrganizationRole.AGENT, status: MembershipStatus.ACTIVE }],
       },
     });
 

@@ -1,6 +1,7 @@
 import {
   ConflictException,
   Injectable,
+  Optional,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -8,8 +9,9 @@ import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 
 import { PrismaService } from '../../database/prisma.service';
+import { SessionSocketRegistry } from '../../common/realtime/session-socket-registry.service';
 import type { Prisma } from '../../generated/prisma/client';
-import { OrganizationRole, UserStatus } from '../../generated/prisma/enums';
+import { MembershipStatus, OrganizationRole, UserStatus } from '../../generated/prisma/enums';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import {
@@ -91,6 +93,7 @@ export class AuthService {
     private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
+    @Optional() private readonly socketRegistry?: SessionSocketRegistry,
   ) {
     this.accessTokenExpiresIn = this.configService.get<string>(
       'JWT_EXPIRES_IN',
@@ -236,6 +239,7 @@ export class AuthService {
         lastName: true,
         status: true,
         memberships: {
+          where: { status: MembershipStatus.ACTIVE },
           select: {
             role: true,
             organization: {
@@ -340,6 +344,7 @@ export class AuthService {
     const tokenHash = hashRefreshToken(rawRefreshToken);
     const now = new Date();
 
+    const revokedSessionIds = new Set<string>();
     const outcome: RefreshOutcome = await this.prisma.$transaction(
       async (tx) => {
         const existingToken = await tx.refreshToken.findUnique({
@@ -375,6 +380,7 @@ export class AuthService {
                       select: {
                         organizationId: true,
                         role: true,
+                        status: true,
                       },
                     },
                   },
@@ -393,6 +399,7 @@ export class AuthService {
         // Reuse of an already-consumed token compromises the session -> revoke all.
         if (existingToken.consumedAt !== null) {
           await this.revokeSessionTree(tx, session.id, now);
+          revokedSessionIds.add(session.id);
           return { status: 'reuse_detected' };
         }
 
@@ -402,6 +409,7 @@ export class AuthService {
           session.revokedAt !== null ||
           session.expiresAt <= now
         ) {
+          if (session.revokedAt !== null) revokedSessionIds.add(session.id);
           return { status: 'invalid' };
         }
 
@@ -411,7 +419,7 @@ export class AuthService {
         }
 
         const membership = user.memberships.find(
-          (item) => item.organizationId === session.organizationId,
+          (item) => item.organizationId === session.organizationId && item.status === MembershipStatus.ACTIVE,
         );
 
         if (!membership) {
@@ -433,6 +441,7 @@ export class AuthService {
 
         if (claimed.count === 0) {
           await this.revokeSessionTree(tx, session.id, now);
+          revokedSessionIds.add(session.id);
           return { status: 'reuse_detected' };
         }
 
@@ -452,6 +461,7 @@ export class AuthService {
             where: { sessionId: session.id, revokedAt: null },
             data: { revokedAt: now },
           });
+          revokedSessionIds.add(session.id);
           return { status: 'invalid' };
         }
 
@@ -492,6 +502,8 @@ export class AuthService {
       },
     );
 
+    revokedSessionIds.forEach((sessionId) => this.socketRegistry?.disconnectSession(sessionId));
+
     if (outcome.status === 'reuse_detected') {
       throw new UnauthorizedException(
         'Refresh token reuse detected. Session has been revoked.',
@@ -528,16 +540,17 @@ export class AuthService {
       const tokenHash = hashRefreshToken(rawRefreshToken);
       const now = new Date();
 
-      await this.prisma.$transaction(async (tx) => {
+      const revokedSessionIds = await this.prisma.$transaction(async (tx) => {
         const tokenRecord = await tx.refreshToken.findUnique({
           where: { tokenHash },
           select: { sessionId: true },
         });
 
-        if (tokenRecord) {
-          await this.revokeSessionTree(tx, tokenRecord.sessionId, now);
-        }
+        if (!tokenRecord) return [];
+        await this.revokeSessionTree(tx, tokenRecord.sessionId, now);
+        return [tokenRecord.sessionId];
       });
+      revokedSessionIds.forEach((sessionId) => this.socketRegistry?.disconnectSession(sessionId));
     }
 
     return { message: 'Logged out successfully' };
@@ -549,7 +562,8 @@ export class AuthService {
   async logoutAll(userId: string): Promise<{ message: string }> {
     const now = new Date();
 
-    await this.prisma.$transaction(async (tx) => {
+    const revokedSessionIds = await this.prisma.$transaction(async (tx) => {
+      const activeSessions = await tx.authSession.findMany({ where: { userId, revokedAt: null }, select: { id: true } });
       await tx.authSession.updateMany({
         where: {
           userId,
@@ -571,7 +585,11 @@ export class AuthService {
           revokedAt: now,
         },
       });
+      return activeSessions.map(({ id }) => id);
     });
+
+    revokedSessionIds.forEach((sessionId) => this.socketRegistry?.disconnectSession(sessionId));
+    this.socketRegistry?.disconnectUserSessions(userId);
 
     return { message: 'Logged out from all devices successfully' };
   }

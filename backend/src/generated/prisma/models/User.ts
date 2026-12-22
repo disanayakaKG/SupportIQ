@@ -210,6 +210,11 @@ export type UserWhereInput = {
   assignedTickets?: Prisma.TicketListRelationFilter
   messages?: Prisma.TicketMessageListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
+  sentInvitations?: Prisma.OrganizationInvitationListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleListRelationFilter
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleListRelationFilter
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -225,6 +230,11 @@ export type UserOrderByWithRelationInput = {
   assignedTickets?: Prisma.TicketOrderByRelationAggregateInput
   messages?: Prisma.TicketMessageOrderByRelationAggregateInput
   authSessions?: Prisma.AuthSessionOrderByRelationAggregateInput
+  sentInvitations?: Prisma.OrganizationInvitationOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleOrderByRelationAggregateInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleOrderByRelationAggregateInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -243,6 +253,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   assignedTickets?: Prisma.TicketListRelationFilter
   messages?: Prisma.TicketMessageListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
+  sentInvitations?: Prisma.OrganizationInvitationListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleListRelationFilter
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleListRelationFilter
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -286,6 +301,11 @@ export type UserCreateInput = {
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
   messages?: Prisma.TicketMessageCreateNestedManyWithoutSenderUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -301,6 +321,11 @@ export type UserUncheckedCreateInput = {
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
   messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutSenderUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUpdateInput = {
@@ -316,6 +341,11 @@ export type UserUpdateInput = {
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
   messages?: Prisma.TicketMessageUpdateManyWithoutSenderUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -331,6 +361,11 @@ export type UserUncheckedUpdateInput = {
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
   messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutSenderUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -427,6 +462,20 @@ export type UserUpdateOneRequiredWithoutMembershipsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMembershipsInput, Prisma.UserUpdateWithoutMembershipsInput>, Prisma.UserUncheckedUpdateWithoutMembershipsInput>
 }
 
+export type UserCreateNestedOneWithoutSentInvitationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentInvitationsInput, Prisma.UserUncheckedCreateWithoutSentInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSentInvitationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentInvitationsInput, Prisma.UserUncheckedCreateWithoutSentInvitationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentInvitationsInput
+  upsert?: Prisma.UserUpsertWithoutSentInvitationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentInvitationsInput, Prisma.UserUpdateWithoutSentInvitationsInput>, Prisma.UserUncheckedUpdateWithoutSentInvitationsInput>
+}
+
 export type UserCreateNestedOneWithoutAssignedTicketsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedTicketsInput, Prisma.UserUncheckedCreateWithoutAssignedTicketsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedTicketsInput
@@ -459,6 +508,64 @@ export type UserUpdateOneWithoutMessagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMessagesInput, Prisma.UserUpdateWithoutMessagesInput>, Prisma.UserUncheckedUpdateWithoutMessagesInput>
 }
 
+export type UserCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.UserUpsertWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserCreateNestedOneWithoutAuthoredKnowledgeArticlesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuthoredKnowledgeArticlesInput, Prisma.UserUncheckedCreateWithoutAuthoredKnowledgeArticlesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthoredKnowledgeArticlesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutUpdatedKnowledgeArticlesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedKnowledgeArticlesInput, Prisma.UserUncheckedCreateWithoutUpdatedKnowledgeArticlesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedKnowledgeArticlesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAuthoredKnowledgeArticlesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuthoredKnowledgeArticlesInput, Prisma.UserUncheckedCreateWithoutAuthoredKnowledgeArticlesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthoredKnowledgeArticlesInput
+  upsert?: Prisma.UserUpsertWithoutAuthoredKnowledgeArticlesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuthoredKnowledgeArticlesInput, Prisma.UserUpdateWithoutAuthoredKnowledgeArticlesInput>, Prisma.UserUncheckedUpdateWithoutAuthoredKnowledgeArticlesInput>
+}
+
+export type UserUpdateOneWithoutUpdatedKnowledgeArticlesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUpdatedKnowledgeArticlesInput, Prisma.UserUncheckedCreateWithoutUpdatedKnowledgeArticlesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUpdatedKnowledgeArticlesInput
+  upsert?: Prisma.UserUpsertWithoutUpdatedKnowledgeArticlesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUpdatedKnowledgeArticlesInput, Prisma.UserUpdateWithoutUpdatedKnowledgeArticlesInput>, Prisma.UserUncheckedUpdateWithoutUpdatedKnowledgeArticlesInput>
+}
+
+export type UserCreateNestedOneWithoutUploadedKnowledgeDocumentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUploadedKnowledgeDocumentsInput, Prisma.UserUncheckedCreateWithoutUploadedKnowledgeDocumentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUploadedKnowledgeDocumentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUploadedKnowledgeDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUploadedKnowledgeDocumentsInput, Prisma.UserUncheckedCreateWithoutUploadedKnowledgeDocumentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUploadedKnowledgeDocumentsInput
+  upsert?: Prisma.UserUpsertWithoutUploadedKnowledgeDocumentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUploadedKnowledgeDocumentsInput, Prisma.UserUpdateWithoutUploadedKnowledgeDocumentsInput>, Prisma.UserUncheckedUpdateWithoutUploadedKnowledgeDocumentsInput>
+}
+
 export type UserCreateNestedOneWithoutAuthSessionsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAuthSessionsInput, Prisma.UserUncheckedCreateWithoutAuthSessionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthSessionsInput
@@ -485,6 +592,11 @@ export type UserCreateWithoutMembershipsInput = {
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
   messages?: Prisma.TicketMessageCreateNestedManyWithoutSenderUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUncheckedCreateWithoutMembershipsInput = {
@@ -499,6 +611,11 @@ export type UserUncheckedCreateWithoutMembershipsInput = {
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
   messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutSenderUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutMembershipsInput = {
@@ -529,6 +646,11 @@ export type UserUpdateWithoutMembershipsInput = {
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
   messages?: Prisma.TicketMessageUpdateManyWithoutSenderUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembershipsInput = {
@@ -543,6 +665,103 @@ export type UserUncheckedUpdateWithoutMembershipsInput = {
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
   messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutSenderUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutSentInvitationsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  messages?: Prisma.TicketMessageCreateNestedManyWithoutSenderUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutSentInvitationsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutSenderUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutSentInvitationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentInvitationsInput, Prisma.UserUncheckedCreateWithoutSentInvitationsInput>
+}
+
+export type UserUpsertWithoutSentInvitationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSentInvitationsInput, Prisma.UserUncheckedUpdateWithoutSentInvitationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentInvitationsInput, Prisma.UserUncheckedCreateWithoutSentInvitationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSentInvitationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSentInvitationsInput, Prisma.UserUncheckedUpdateWithoutSentInvitationsInput>
+}
+
+export type UserUpdateWithoutSentInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  messages?: Prisma.TicketMessageUpdateManyWithoutSenderUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSentInvitationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutAssignedTicketsInput = {
@@ -557,6 +776,11 @@ export type UserCreateWithoutAssignedTicketsInput = {
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
   messages?: Prisma.TicketMessageCreateNestedManyWithoutSenderUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedTicketsInput = {
@@ -571,6 +795,11 @@ export type UserUncheckedCreateWithoutAssignedTicketsInput = {
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutSenderUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedTicketsInput = {
@@ -601,6 +830,11 @@ export type UserUpdateWithoutAssignedTicketsInput = {
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
   messages?: Prisma.TicketMessageUpdateManyWithoutSenderUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedTicketsInput = {
@@ -615,6 +849,11 @@ export type UserUncheckedUpdateWithoutAssignedTicketsInput = {
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutSenderUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserCreateWithoutMessagesInput = {
@@ -629,6 +868,11 @@ export type UserCreateWithoutMessagesInput = {
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUncheckedCreateWithoutMessagesInput = {
@@ -643,6 +887,11 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutMessagesInput = {
@@ -673,6 +922,11 @@ export type UserUpdateWithoutMessagesInput = {
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessagesInput = {
@@ -687,6 +941,379 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutNotificationsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  messages?: Prisma.TicketMessageCreateNestedManyWithoutSenderUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutSenderUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+}
+
+export type UserUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  messages?: Prisma.TicketMessageUpdateManyWithoutSenderUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutAuthoredKnowledgeArticlesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  messages?: Prisma.TicketMessageCreateNestedManyWithoutSenderUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutAuthoredKnowledgeArticlesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutSenderUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutAuthoredKnowledgeArticlesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuthoredKnowledgeArticlesInput, Prisma.UserUncheckedCreateWithoutAuthoredKnowledgeArticlesInput>
+}
+
+export type UserCreateWithoutUpdatedKnowledgeArticlesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  messages?: Prisma.TicketMessageCreateNestedManyWithoutSenderUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutCreatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserUncheckedCreateWithoutUpdatedKnowledgeArticlesInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutSenderUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+}
+
+export type UserCreateOrConnectWithoutUpdatedKnowledgeArticlesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedKnowledgeArticlesInput, Prisma.UserUncheckedCreateWithoutUpdatedKnowledgeArticlesInput>
+}
+
+export type UserUpsertWithoutAuthoredKnowledgeArticlesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuthoredKnowledgeArticlesInput, Prisma.UserUncheckedUpdateWithoutAuthoredKnowledgeArticlesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuthoredKnowledgeArticlesInput, Prisma.UserUncheckedCreateWithoutAuthoredKnowledgeArticlesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuthoredKnowledgeArticlesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuthoredKnowledgeArticlesInput, Prisma.UserUncheckedUpdateWithoutAuthoredKnowledgeArticlesInput>
+}
+
+export type UserUpdateWithoutAuthoredKnowledgeArticlesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  messages?: Prisma.TicketMessageUpdateManyWithoutSenderUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuthoredKnowledgeArticlesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUpsertWithoutUpdatedKnowledgeArticlesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedKnowledgeArticlesInput, Prisma.UserUncheckedUpdateWithoutUpdatedKnowledgeArticlesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUpdatedKnowledgeArticlesInput, Prisma.UserUncheckedCreateWithoutUpdatedKnowledgeArticlesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUpdatedKnowledgeArticlesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUpdatedKnowledgeArticlesInput, Prisma.UserUncheckedUpdateWithoutUpdatedKnowledgeArticlesInput>
+}
+
+export type UserUpdateWithoutUpdatedKnowledgeArticlesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  messages?: Prisma.TicketMessageUpdateManyWithoutSenderUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutCreatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUpdatedKnowledgeArticlesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+}
+
+export type UserCreateWithoutUploadedKnowledgeDocumentsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
+  assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
+  messages?: Prisma.TicketMessageCreateNestedManyWithoutSenderUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserUncheckedCreateWithoutUploadedKnowledgeDocumentsInput = {
+  id?: string
+  email: string
+  passwordHash: string
+  firstName: string
+  lastName: string
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
+  assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
+  messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutSenderUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutUpdatedByInput
+}
+
+export type UserCreateOrConnectWithoutUploadedKnowledgeDocumentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUploadedKnowledgeDocumentsInput, Prisma.UserUncheckedCreateWithoutUploadedKnowledgeDocumentsInput>
+}
+
+export type UserUpsertWithoutUploadedKnowledgeDocumentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUploadedKnowledgeDocumentsInput, Prisma.UserUncheckedUpdateWithoutUploadedKnowledgeDocumentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUploadedKnowledgeDocumentsInput, Prisma.UserUncheckedCreateWithoutUploadedKnowledgeDocumentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUploadedKnowledgeDocumentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUploadedKnowledgeDocumentsInput, Prisma.UserUncheckedUpdateWithoutUploadedKnowledgeDocumentsInput>
+}
+
+export type UserUpdateWithoutUploadedKnowledgeDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
+  assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
+  messages?: Prisma.TicketMessageUpdateManyWithoutSenderUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutUpdatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUploadedKnowledgeDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
+  assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
+  messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutUpdatedByNestedInput
 }
 
 export type UserCreateWithoutAuthSessionsInput = {
@@ -701,6 +1328,11 @@ export type UserCreateWithoutAuthSessionsInput = {
   memberships?: Prisma.OrganizationMemberCreateNestedManyWithoutUserInput
   assignedTickets?: Prisma.TicketCreateNestedManyWithoutAssignedToInput
   messages?: Prisma.TicketMessageCreateNestedManyWithoutSenderUserInput
+  sentInvitations?: Prisma.OrganizationInvitationCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserUncheckedCreateWithoutAuthSessionsInput = {
@@ -715,6 +1347,11 @@ export type UserUncheckedCreateWithoutAuthSessionsInput = {
   memberships?: Prisma.OrganizationMemberUncheckedCreateNestedManyWithoutUserInput
   assignedTickets?: Prisma.TicketUncheckedCreateNestedManyWithoutAssignedToInput
   messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutSenderUserInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedCreateNestedManyWithoutInvitedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutRecipientInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedCreateNestedManyWithoutUpdatedByInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutUploadedByInput
 }
 
 export type UserCreateOrConnectWithoutAuthSessionsInput = {
@@ -745,6 +1382,11 @@ export type UserUpdateWithoutAuthSessionsInput = {
   memberships?: Prisma.OrganizationMemberUpdateManyWithoutUserNestedInput
   assignedTickets?: Prisma.TicketUpdateManyWithoutAssignedToNestedInput
   messages?: Prisma.TicketMessageUpdateManyWithoutSenderUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUpdateManyWithoutUploadedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuthSessionsInput = {
@@ -759,6 +1401,11 @@ export type UserUncheckedUpdateWithoutAuthSessionsInput = {
   memberships?: Prisma.OrganizationMemberUncheckedUpdateManyWithoutUserNestedInput
   assignedTickets?: Prisma.TicketUncheckedUpdateManyWithoutAssignedToNestedInput
   messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutSenderUserNestedInput
+  sentInvitations?: Prisma.OrganizationInvitationUncheckedUpdateManyWithoutInvitedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  authoredKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedKnowledgeArticles?: Prisma.KnowledgeArticleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  uploadedKnowledgeDocuments?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
 }
 
 
@@ -771,6 +1418,11 @@ export type UserCountOutputType = {
   assignedTickets: number
   messages: number
   authSessions: number
+  sentInvitations: number
+  notifications: number
+  authoredKnowledgeArticles: number
+  updatedKnowledgeArticles: number
+  uploadedKnowledgeDocuments: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -778,6 +1430,11 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   assignedTickets?: boolean | UserCountOutputTypeCountAssignedTicketsArgs
   messages?: boolean | UserCountOutputTypeCountMessagesArgs
   authSessions?: boolean | UserCountOutputTypeCountAuthSessionsArgs
+  sentInvitations?: boolean | UserCountOutputTypeCountSentInvitationsArgs
+  notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+  authoredKnowledgeArticles?: boolean | UserCountOutputTypeCountAuthoredKnowledgeArticlesArgs
+  updatedKnowledgeArticles?: boolean | UserCountOutputTypeCountUpdatedKnowledgeArticlesArgs
+  uploadedKnowledgeDocuments?: boolean | UserCountOutputTypeCountUploadedKnowledgeDocumentsArgs
 }
 
 /**
@@ -818,6 +1475,41 @@ export type UserCountOutputTypeCountAuthSessionsArgs<ExtArgs extends runtime.Typ
   where?: Prisma.AuthSessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSentInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrganizationInvitationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuthoredKnowledgeArticlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KnowledgeArticleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUpdatedKnowledgeArticlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KnowledgeArticleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUploadedKnowledgeDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.KnowledgeDocumentWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -832,6 +1524,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   assignedTickets?: boolean | Prisma.User$assignedTicketsArgs<ExtArgs>
   messages?: boolean | Prisma.User$messagesArgs<ExtArgs>
   authSessions?: boolean | Prisma.User$authSessionsArgs<ExtArgs>
+  sentInvitations?: boolean | Prisma.User$sentInvitationsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  authoredKnowledgeArticles?: boolean | Prisma.User$authoredKnowledgeArticlesArgs<ExtArgs>
+  updatedKnowledgeArticles?: boolean | Prisma.User$updatedKnowledgeArticlesArgs<ExtArgs>
+  uploadedKnowledgeDocuments?: boolean | Prisma.User$uploadedKnowledgeDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -874,6 +1571,11 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   assignedTickets?: boolean | Prisma.User$assignedTicketsArgs<ExtArgs>
   messages?: boolean | Prisma.User$messagesArgs<ExtArgs>
   authSessions?: boolean | Prisma.User$authSessionsArgs<ExtArgs>
+  sentInvitations?: boolean | Prisma.User$sentInvitationsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  authoredKnowledgeArticles?: boolean | Prisma.User$authoredKnowledgeArticlesArgs<ExtArgs>
+  updatedKnowledgeArticles?: boolean | Prisma.User$updatedKnowledgeArticlesArgs<ExtArgs>
+  uploadedKnowledgeDocuments?: boolean | Prisma.User$uploadedKnowledgeDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -886,6 +1588,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     assignedTickets: Prisma.$TicketPayload<ExtArgs>[]
     messages: Prisma.$TicketMessagePayload<ExtArgs>[]
     authSessions: Prisma.$AuthSessionPayload<ExtArgs>[]
+    sentInvitations: Prisma.$OrganizationInvitationPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    authoredKnowledgeArticles: Prisma.$KnowledgeArticlePayload<ExtArgs>[]
+    updatedKnowledgeArticles: Prisma.$KnowledgeArticlePayload<ExtArgs>[]
+    uploadedKnowledgeDocuments: Prisma.$KnowledgeDocumentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1294,6 +2001,11 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   assignedTickets<T extends Prisma.User$assignedTicketsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedTicketsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   messages<T extends Prisma.User$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authSessions<T extends Prisma.User$authSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentInvitations<T extends Prisma.User$sentInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  authoredKnowledgeArticles<T extends Prisma.User$authoredKnowledgeArticlesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authoredKnowledgeArticlesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KnowledgeArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  updatedKnowledgeArticles<T extends Prisma.User$updatedKnowledgeArticlesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$updatedKnowledgeArticlesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KnowledgeArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  uploadedKnowledgeDocuments<T extends Prisma.User$uploadedKnowledgeDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$uploadedKnowledgeDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KnowledgeDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1817,6 +2529,126 @@ export type User$authSessionsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.AuthSessionScalarFieldEnum | Prisma.AuthSessionScalarFieldEnum[]
+}
+
+/**
+ * User.sentInvitations
+ */
+export type User$sentInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationInvitation
+   */
+  select?: Prisma.OrganizationInvitationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationInvitation
+   */
+  omit?: Prisma.OrganizationInvitationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInvitationInclude<ExtArgs> | null
+  where?: Prisma.OrganizationInvitationWhereInput
+  orderBy?: Prisma.OrganizationInvitationOrderByWithRelationInput | Prisma.OrganizationInvitationOrderByWithRelationInput[]
+  cursor?: Prisma.OrganizationInvitationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrganizationInvitationScalarFieldEnum | Prisma.OrganizationInvitationScalarFieldEnum[]
+}
+
+/**
+ * User.notifications
+ */
+export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * User.authoredKnowledgeArticles
+ */
+export type User$authoredKnowledgeArticlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KnowledgeArticle
+   */
+  select?: Prisma.KnowledgeArticleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KnowledgeArticle
+   */
+  omit?: Prisma.KnowledgeArticleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KnowledgeArticleInclude<ExtArgs> | null
+  where?: Prisma.KnowledgeArticleWhereInput
+  orderBy?: Prisma.KnowledgeArticleOrderByWithRelationInput | Prisma.KnowledgeArticleOrderByWithRelationInput[]
+  cursor?: Prisma.KnowledgeArticleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KnowledgeArticleScalarFieldEnum | Prisma.KnowledgeArticleScalarFieldEnum[]
+}
+
+/**
+ * User.updatedKnowledgeArticles
+ */
+export type User$updatedKnowledgeArticlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KnowledgeArticle
+   */
+  select?: Prisma.KnowledgeArticleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KnowledgeArticle
+   */
+  omit?: Prisma.KnowledgeArticleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KnowledgeArticleInclude<ExtArgs> | null
+  where?: Prisma.KnowledgeArticleWhereInput
+  orderBy?: Prisma.KnowledgeArticleOrderByWithRelationInput | Prisma.KnowledgeArticleOrderByWithRelationInput[]
+  cursor?: Prisma.KnowledgeArticleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KnowledgeArticleScalarFieldEnum | Prisma.KnowledgeArticleScalarFieldEnum[]
+}
+
+/**
+ * User.uploadedKnowledgeDocuments
+ */
+export type User$uploadedKnowledgeDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KnowledgeDocument
+   */
+  select?: Prisma.KnowledgeDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the KnowledgeDocument
+   */
+  omit?: Prisma.KnowledgeDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KnowledgeDocumentInclude<ExtArgs> | null
+  where?: Prisma.KnowledgeDocumentWhereInput
+  orderBy?: Prisma.KnowledgeDocumentOrderByWithRelationInput | Prisma.KnowledgeDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.KnowledgeDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.KnowledgeDocumentScalarFieldEnum | Prisma.KnowledgeDocumentScalarFieldEnum[]
 }
 
 /**

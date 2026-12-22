@@ -242,6 +242,8 @@ export type TicketWhereInput = {
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   messages?: Prisma.TicketMessageListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
+  sla?: Prisma.XOR<Prisma.TicketSLANullableScalarRelationFilter, Prisma.TicketSLAWhereInput> | null
 }
 
 export type TicketOrderByWithRelationInput = {
@@ -261,6 +263,8 @@ export type TicketOrderByWithRelationInput = {
   customer?: Prisma.CustomerOrderByWithRelationInput
   assignedTo?: Prisma.UserOrderByWithRelationInput
   messages?: Prisma.TicketMessageOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  sla?: Prisma.TicketSLAOrderByWithRelationInput
 }
 
 export type TicketWhereUniqueInput = Prisma.AtLeast<{
@@ -283,6 +287,8 @@ export type TicketWhereUniqueInput = Prisma.AtLeast<{
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   messages?: Prisma.TicketMessageListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
+  sla?: Prisma.XOR<Prisma.TicketSLANullableScalarRelationFilter, Prisma.TicketSLAWhereInput> | null
 }, "id">
 
 export type TicketOrderByWithAggregationInput = {
@@ -335,6 +341,8 @@ export type TicketCreateInput = {
   customer: Prisma.CustomerCreateNestedOneWithoutTicketsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedTicketsInput
   messages?: Prisma.TicketMessageCreateNestedManyWithoutTicketInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLACreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateInput = {
@@ -351,6 +359,8 @@ export type TicketUncheckedCreateInput = {
   updatedAt?: Date | string
   resolvedAt?: Date | string | null
   messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutTicketInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLAUncheckedCreateNestedOneWithoutTicketInput
 }
 
 export type TicketUpdateInput = {
@@ -367,6 +377,8 @@ export type TicketUpdateInput = {
   customer?: Prisma.CustomerUpdateOneRequiredWithoutTicketsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedTicketsNestedInput
   messages?: Prisma.TicketMessageUpdateManyWithoutTicketNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUpdateOneWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateInput = {
@@ -383,6 +395,8 @@ export type TicketUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutTicketNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUncheckedUpdateOneWithoutTicketNestedInput
 }
 
 export type TicketCreateManyInput = {
@@ -485,6 +499,11 @@ export type TicketMinOrderByAggregateInput = {
 export type TicketScalarRelationFilter = {
   is?: Prisma.TicketWhereInput
   isNot?: Prisma.TicketWhereInput
+}
+
+export type TicketNullableScalarRelationFilter = {
+  is?: Prisma.TicketWhereInput | null
+  isNot?: Prisma.TicketWhereInput | null
 }
 
 export type TicketCreateNestedManyWithoutOrganizationInput = {
@@ -625,10 +644,6 @@ export type EnumTicketChannelFieldUpdateOperationsInput = {
   set?: $Enums.TicketChannel
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type TicketCreateNestedOneWithoutMessagesInput = {
   create?: Prisma.XOR<Prisma.TicketCreateWithoutMessagesInput, Prisma.TicketUncheckedCreateWithoutMessagesInput>
   connectOrCreate?: Prisma.TicketCreateOrConnectWithoutMessagesInput
@@ -641,6 +656,36 @@ export type TicketUpdateOneRequiredWithoutMessagesNestedInput = {
   upsert?: Prisma.TicketUpsertWithoutMessagesInput
   connect?: Prisma.TicketWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TicketUpdateToOneWithWhereWithoutMessagesInput, Prisma.TicketUpdateWithoutMessagesInput>, Prisma.TicketUncheckedUpdateWithoutMessagesInput>
+}
+
+export type TicketCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutNotificationsInput, Prisma.TicketUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.TicketWhereUniqueInput
+}
+
+export type TicketUpdateOneWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutNotificationsInput, Prisma.TicketUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.TicketUpsertWithoutNotificationsInput
+  disconnect?: Prisma.TicketWhereInput | boolean
+  delete?: Prisma.TicketWhereInput | boolean
+  connect?: Prisma.TicketWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TicketUpdateToOneWithWhereWithoutNotificationsInput, Prisma.TicketUpdateWithoutNotificationsInput>, Prisma.TicketUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type TicketCreateNestedOneWithoutSlaInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutSlaInput, Prisma.TicketUncheckedCreateWithoutSlaInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSlaInput
+  connect?: Prisma.TicketWhereUniqueInput
+}
+
+export type TicketUpdateOneRequiredWithoutSlaNestedInput = {
+  create?: Prisma.XOR<Prisma.TicketCreateWithoutSlaInput, Prisma.TicketUncheckedCreateWithoutSlaInput>
+  connectOrCreate?: Prisma.TicketCreateOrConnectWithoutSlaInput
+  upsert?: Prisma.TicketUpsertWithoutSlaInput
+  connect?: Prisma.TicketWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TicketUpdateToOneWithWhereWithoutSlaInput, Prisma.TicketUpdateWithoutSlaInput>, Prisma.TicketUncheckedUpdateWithoutSlaInput>
 }
 
 export type TicketCreateWithoutOrganizationInput = {
@@ -656,6 +701,8 @@ export type TicketCreateWithoutOrganizationInput = {
   customer: Prisma.CustomerCreateNestedOneWithoutTicketsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedTicketsInput
   messages?: Prisma.TicketMessageCreateNestedManyWithoutTicketInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLACreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateWithoutOrganizationInput = {
@@ -671,6 +718,8 @@ export type TicketUncheckedCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   resolvedAt?: Date | string | null
   messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutTicketInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLAUncheckedCreateNestedOneWithoutTicketInput
 }
 
 export type TicketCreateOrConnectWithoutOrganizationInput = {
@@ -730,6 +779,8 @@ export type TicketCreateWithoutAssignedToInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
   customer: Prisma.CustomerCreateNestedOneWithoutTicketsInput
   messages?: Prisma.TicketMessageCreateNestedManyWithoutTicketInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLACreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateWithoutAssignedToInput = {
@@ -745,6 +796,8 @@ export type TicketUncheckedCreateWithoutAssignedToInput = {
   updatedAt?: Date | string
   resolvedAt?: Date | string | null
   messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutTicketInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLAUncheckedCreateNestedOneWithoutTicketInput
 }
 
 export type TicketCreateOrConnectWithoutAssignedToInput = {
@@ -786,6 +839,8 @@ export type TicketCreateWithoutCustomerInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedTicketsInput
   messages?: Prisma.TicketMessageCreateNestedManyWithoutTicketInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLACreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateWithoutCustomerInput = {
@@ -801,6 +856,8 @@ export type TicketUncheckedCreateWithoutCustomerInput = {
   updatedAt?: Date | string
   resolvedAt?: Date | string | null
   messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutTicketInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLAUncheckedCreateNestedOneWithoutTicketInput
 }
 
 export type TicketCreateOrConnectWithoutCustomerInput = {
@@ -842,6 +899,8 @@ export type TicketCreateWithoutMessagesInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
   customer: Prisma.CustomerCreateNestedOneWithoutTicketsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedTicketsInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLACreateNestedOneWithoutTicketInput
 }
 
 export type TicketUncheckedCreateWithoutMessagesInput = {
@@ -857,6 +916,8 @@ export type TicketUncheckedCreateWithoutMessagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   resolvedAt?: Date | string | null
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLAUncheckedCreateNestedOneWithoutTicketInput
 }
 
 export type TicketCreateOrConnectWithoutMessagesInput = {
@@ -888,6 +949,8 @@ export type TicketUpdateWithoutMessagesInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutTicketsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedTicketsNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUpdateOneWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateWithoutMessagesInput = {
@@ -903,6 +966,176 @@ export type TicketUncheckedUpdateWithoutMessagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUncheckedUpdateOneWithoutTicketNestedInput
+}
+
+export type TicketCreateWithoutNotificationsInput = {
+  id?: string
+  subject: string
+  description: string
+  status?: $Enums.TicketStatus
+  priority?: $Enums.TicketPriority
+  channel?: $Enums.TicketChannel
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resolvedAt?: Date | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
+  customer: Prisma.CustomerCreateNestedOneWithoutTicketsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedTicketsInput
+  messages?: Prisma.TicketMessageCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLACreateNestedOneWithoutTicketInput
+}
+
+export type TicketUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  organizationId: string
+  customerId: string
+  assignedToUserId?: string | null
+  subject: string
+  description: string
+  status?: $Enums.TicketStatus
+  priority?: $Enums.TicketPriority
+  channel?: $Enums.TicketChannel
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resolvedAt?: Date | string | null
+  messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutTicketInput
+  sla?: Prisma.TicketSLAUncheckedCreateNestedOneWithoutTicketInput
+}
+
+export type TicketCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.TicketWhereUniqueInput
+  create: Prisma.XOR<Prisma.TicketCreateWithoutNotificationsInput, Prisma.TicketUncheckedCreateWithoutNotificationsInput>
+}
+
+export type TicketUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.TicketUpdateWithoutNotificationsInput, Prisma.TicketUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.TicketCreateWithoutNotificationsInput, Prisma.TicketUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.TicketWhereInput
+}
+
+export type TicketUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.TicketWhereInput
+  data: Prisma.XOR<Prisma.TicketUpdateWithoutNotificationsInput, Prisma.TicketUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type TicketUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  priority?: Prisma.EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+  channel?: Prisma.EnumTicketChannelFieldUpdateOperationsInput | $Enums.TicketChannel
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutTicketsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedTicketsNestedInput
+  messages?: Prisma.TicketMessageUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUpdateOneWithoutTicketNestedInput
+}
+
+export type TicketUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedToUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  priority?: Prisma.EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+  channel?: Prisma.EnumTicketChannelFieldUpdateOperationsInput | $Enums.TicketChannel
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUncheckedUpdateOneWithoutTicketNestedInput
+}
+
+export type TicketCreateWithoutSlaInput = {
+  id?: string
+  subject: string
+  description: string
+  status?: $Enums.TicketStatus
+  priority?: $Enums.TicketPriority
+  channel?: $Enums.TicketChannel
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resolvedAt?: Date | string | null
+  organization: Prisma.OrganizationCreateNestedOneWithoutTicketsInput
+  customer: Prisma.CustomerCreateNestedOneWithoutTicketsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedTicketsInput
+  messages?: Prisma.TicketMessageCreateNestedManyWithoutTicketInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutTicketInput
+}
+
+export type TicketUncheckedCreateWithoutSlaInput = {
+  id?: string
+  organizationId: string
+  customerId: string
+  assignedToUserId?: string | null
+  subject: string
+  description: string
+  status?: $Enums.TicketStatus
+  priority?: $Enums.TicketPriority
+  channel?: $Enums.TicketChannel
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resolvedAt?: Date | string | null
+  messages?: Prisma.TicketMessageUncheckedCreateNestedManyWithoutTicketInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutTicketInput
+}
+
+export type TicketCreateOrConnectWithoutSlaInput = {
+  where: Prisma.TicketWhereUniqueInput
+  create: Prisma.XOR<Prisma.TicketCreateWithoutSlaInput, Prisma.TicketUncheckedCreateWithoutSlaInput>
+}
+
+export type TicketUpsertWithoutSlaInput = {
+  update: Prisma.XOR<Prisma.TicketUpdateWithoutSlaInput, Prisma.TicketUncheckedUpdateWithoutSlaInput>
+  create: Prisma.XOR<Prisma.TicketCreateWithoutSlaInput, Prisma.TicketUncheckedCreateWithoutSlaInput>
+  where?: Prisma.TicketWhereInput
+}
+
+export type TicketUpdateToOneWithWhereWithoutSlaInput = {
+  where?: Prisma.TicketWhereInput
+  data: Prisma.XOR<Prisma.TicketUpdateWithoutSlaInput, Prisma.TicketUncheckedUpdateWithoutSlaInput>
+}
+
+export type TicketUpdateWithoutSlaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  priority?: Prisma.EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+  channel?: Prisma.EnumTicketChannelFieldUpdateOperationsInput | $Enums.TicketChannel
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutTicketsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedTicketsNestedInput
+  messages?: Prisma.TicketMessageUpdateManyWithoutTicketNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTicketNestedInput
+}
+
+export type TicketUncheckedUpdateWithoutSlaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedToUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTicketStatusFieldUpdateOperationsInput | $Enums.TicketStatus
+  priority?: Prisma.EnumTicketPriorityFieldUpdateOperationsInput | $Enums.TicketPriority
+  channel?: Prisma.EnumTicketChannelFieldUpdateOperationsInput | $Enums.TicketChannel
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutTicketNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTicketNestedInput
 }
 
 export type TicketCreateManyOrganizationInput = {
@@ -932,6 +1165,8 @@ export type TicketUpdateWithoutOrganizationInput = {
   customer?: Prisma.CustomerUpdateOneRequiredWithoutTicketsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedTicketsNestedInput
   messages?: Prisma.TicketMessageUpdateManyWithoutTicketNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUpdateOneWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateWithoutOrganizationInput = {
@@ -947,6 +1182,8 @@ export type TicketUncheckedUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutTicketNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUncheckedUpdateOneWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateManyWithoutOrganizationInput = {
@@ -990,6 +1227,8 @@ export type TicketUpdateWithoutAssignedToInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutTicketsNestedInput
   messages?: Prisma.TicketMessageUpdateManyWithoutTicketNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUpdateOneWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateWithoutAssignedToInput = {
@@ -1005,6 +1244,8 @@ export type TicketUncheckedUpdateWithoutAssignedToInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutTicketNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUncheckedUpdateOneWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateManyWithoutAssignedToInput = {
@@ -1048,6 +1289,8 @@ export type TicketUpdateWithoutCustomerInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTicketsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedTicketsNestedInput
   messages?: Prisma.TicketMessageUpdateManyWithoutTicketNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUpdateOneWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateWithoutCustomerInput = {
@@ -1063,6 +1306,8 @@ export type TicketUncheckedUpdateWithoutCustomerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   messages?: Prisma.TicketMessageUncheckedUpdateManyWithoutTicketNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutTicketNestedInput
+  sla?: Prisma.TicketSLAUncheckedUpdateOneWithoutTicketNestedInput
 }
 
 export type TicketUncheckedUpdateManyWithoutCustomerInput = {
@@ -1086,10 +1331,12 @@ export type TicketUncheckedUpdateManyWithoutCustomerInput = {
 
 export type TicketCountOutputType = {
   messages: number
+  notifications: number
 }
 
 export type TicketCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   messages?: boolean | TicketCountOutputTypeCountMessagesArgs
+  notifications?: boolean | TicketCountOutputTypeCountNotificationsArgs
 }
 
 /**
@@ -1107,6 +1354,13 @@ export type TicketCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
  */
 export type TicketCountOutputTypeCountMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TicketMessageWhereInput
+}
+
+/**
+ * TicketCountOutputType without action
+ */
+export type TicketCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
 }
 
 
@@ -1127,6 +1381,8 @@ export type TicketSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Ticket$assignedToArgs<ExtArgs>
   messages?: boolean | Prisma.Ticket$messagesArgs<ExtArgs>
+  notifications?: boolean | Prisma.Ticket$notificationsArgs<ExtArgs>
+  sla?: boolean | Prisma.Ticket$slaArgs<ExtArgs>
   _count?: boolean | Prisma.TicketCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ticket"]>
 
@@ -1187,6 +1443,8 @@ export type TicketInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Ticket$assignedToArgs<ExtArgs>
   messages?: boolean | Prisma.Ticket$messagesArgs<ExtArgs>
+  notifications?: boolean | Prisma.Ticket$notificationsArgs<ExtArgs>
+  sla?: boolean | Prisma.Ticket$slaArgs<ExtArgs>
   _count?: boolean | Prisma.TicketCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TicketIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1207,6 +1465,8 @@ export type $TicketPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     customer: Prisma.$CustomerPayload<ExtArgs>
     assignedTo: Prisma.$UserPayload<ExtArgs> | null
     messages: Prisma.$TicketMessagePayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    sla: Prisma.$TicketSLAPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1619,6 +1879,8 @@ export interface Prisma__TicketClient<T, Null = never, ExtArgs extends runtime.T
   customer<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   assignedTo<T extends Prisma.Ticket$assignedToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ticket$assignedToArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   messages<T extends Prisma.Ticket$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ticket$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TicketMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.Ticket$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ticket$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sla<T extends Prisma.Ticket$slaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ticket$slaArgs<ExtArgs>>): Prisma.Prisma__TicketSLAClient<runtime.Types.Result.GetResult<Prisma.$TicketSLAPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2101,6 +2363,49 @@ export type Ticket$messagesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.TicketMessageScalarFieldEnum | Prisma.TicketMessageScalarFieldEnum[]
+}
+
+/**
+ * Ticket.notifications
+ */
+export type Ticket$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Ticket.sla
+ */
+export type Ticket$slaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TicketSLA
+   */
+  select?: Prisma.TicketSLASelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TicketSLA
+   */
+  omit?: Prisma.TicketSLAOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TicketSLAInclude<ExtArgs> | null
+  where?: Prisma.TicketSLAWhereInput
 }
 
 /**

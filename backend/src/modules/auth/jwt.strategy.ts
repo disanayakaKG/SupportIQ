@@ -4,7 +4,7 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 
 import { PrismaService } from '../../database/prisma.service';
-import { UserStatus } from '../../generated/prisma/enums';
+import { MembershipStatus, UserStatus } from '../../generated/prisma/enums';
 import type {
   AuthenticatedUser,
   OrganizationRoleName,
@@ -63,6 +63,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
         memberships: Array<{
           organizationId: string;
           role: OrganizationRoleName;
+            status: string;
         }>;
       } | null;
     } | null;
@@ -86,10 +87,12 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
               memberships: {
                 where: {
                   organizationId: payload.organizationId,
+                  status: MembershipStatus.ACTIVE,
                 },
                 select: {
                   organizationId: true,
                   role: true,
+                  status: true,
                 },
               },
             },
@@ -119,7 +122,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     }
 
     const membership = session.user.memberships[0];
-    if (!membership) {
+    if (!membership || membership.status !== MembershipStatus.ACTIVE) {
       throw new UnauthorizedException('User is not authorized or inactive');
     }
 

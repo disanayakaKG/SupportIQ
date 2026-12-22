@@ -1,6 +1,7 @@
 
 # Dependencies
 node_modules/
+/backend/storage/knowledge-base/
 .pnp/
 
 # Environment variables

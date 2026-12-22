@@ -9,10 +9,12 @@ import { JwtStrategy } from './jwt.strategy';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { parseDurationToMs } from './utils/token.utils';
+import { SessionSocketRegistryModule } from '../../common/realtime/session-socket-registry.module';
 
 @Module({
   imports: [
     ConfigModule,
+    SessionSocketRegistryModule,
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.registerAsync({
       imports: [ConfigModule],
@@ -34,6 +36,6 @@ import { parseDurationToMs } from './utils/token.utils';
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy, JwtAuthGuard, RolesGuard],
-  exports: [AuthService, JwtModule, PassportModule, JwtAuthGuard, RolesGuard],
+  exports: [AuthService, JwtModule, PassportModule, JwtAuthGuard, RolesGuard, JwtStrategy],
 })
 export class AuthModule {}
